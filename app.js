@@ -11,7 +11,7 @@
   var KINDS = ['レインボーシティ編', '1部', '2部', '3部', '4部', '5部', '6部', '特別曲', 'ソロ曲'];
   var UNITS = ['IDOLiSH7', 'TRIGGER', 'Re:vale', 'ŹOOĻ', 'MEZZO"', 'その他'];
   var ALL_DIFF = '全難易度';
-  var REMS = ['ステータス', '未達成あり', 'スコア未', 'コンボ未', '回数未', 'フルコン未', 'パフェコン未', '未プレイ'];
+  var REMS = ['ステータス', '未達成あり', 'スコア未達成', 'コンボ未達成', '回数未達成', 'フルコン未達成', 'パフェコン未達成', '未プレイ'];
   var COMBO = ['未', 'クリア', 'フルコン', 'パフェコン'];
   var STORE_KEY = 'i7challenge.progress.v1';
   var VIEW_KEY = 'i7challenge.view.v1';
@@ -74,11 +74,11 @@
   function matchesRem(v) {
     switch (view.rem) {
       case '未達成あり': return !isDone(v);
-      case 'スコア未': return !v.s;
-      case 'コンボ未': return v.c < 1;
-      case '回数未': return !v.p;
-      case 'フルコン未': return v.c < 2;
-      case 'パフェコン未': return v.c < 3;
+      case 'スコア未達成': return !v.s;
+      case 'コンボ未達成': return v.c < 1;
+      case '回数未達成': return !v.p;
+      case 'フルコン未達成': return v.c < 2;
+      case 'パフェコン未達成': return v.c < 3;
       case '未プレイ': return v.n < 1;
       default: return true;
     }

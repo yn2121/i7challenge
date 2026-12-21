@@ -35,7 +35,7 @@ button { border: 0; cursor: pointer; }
 
 .filters {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1.3fr);
   gap: 6px;
   padding: 0 16px 12px;
   background: #f5f6f8;
@@ -46,8 +46,8 @@ button { border: 0; cursor: pointer; }
   border: 0;
   border-radius: 6px;
   background: #ffffff;
-  padding: 0 6px;
-  font-size: 14px;
+  padding: 0 4px 0 8px;
+  font-size: 13px;
 }
 
 .list-count { margin: 0; padding: 8px 16px 0; font-size: 12px; color: #4b5260; }
