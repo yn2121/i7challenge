@@ -13,6 +13,8 @@
   var ALL_DIFF = '全難易度';
   var REMS = ['ステータス', '未達成あり', 'スコア未達成', 'コンボ未達成', '回数未達成', 'フルコン未達成', 'パフェコン未達成', '未プレイ'];
   var COMBO = ['未', 'クリア', 'フルコン', 'パフェコン'];
+  // プルダウンでの表示だけ短くする(値はシートと同じ)
+  var SHORT_LABELS = { 'レインボーシティ編': 'レインボー' };
   var STORE_KEY = 'i7challenge.progress.v1';
   var VIEW_KEY = 'i7challenge.view.v1';
   var EMPTY = { s: 0, p: 0, c: 0, n: 0 };
@@ -67,7 +69,7 @@
 
   function fillSelect(el, options, value) {
     el.innerHTML = options.map(function (o) {
-      return '<option value="' + esc(o) + '"' + (o === value ? ' selected' : '') + '>' + esc(o) + '</option>';
+      return '<option value="' + esc(o) + '"' + (o === value ? ' selected' : '') + '>' + esc(SHORT_LABELS[o] || o) + '</option>';
     }).join('');
   }
 
