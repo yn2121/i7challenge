@@ -382,13 +382,21 @@
     $('sheetTitle').textContent = song.title;
     $('sheetUnit').textContent = song.unit + ' ・ ' + song.kinds.join(' / ');
 
-    $('diffTabs').innerHTML = DIFFS.map(function (d) {
+    // ボタンを作り直すと、入力の確定と同時に押したタップが消えるので、中身だけ書き換える
+    var tabs = $('diffTabs');
+    if (!tabs.children.length) {
+      tabs.innerHTML = DIFFS.map(function (d) {
+        return '<button type="button" class="diff-tab" data-diff="' + d.key + '"><b>' + d.key + '</b><small></small></button>';
+      }).join('');
+    }
+    DIFFS.forEach(function (d, i) {
       var v = get(song.id, d.key);
       var on = d.key === openTab;
-      var sub = isDone(v) ? '全達成' : v.n > 0 ? v.n + '回' : '—';
-      return '<button type="button" class="diff-tab" data-diff="' + d.key + '" aria-pressed="' + on + '" style="background:' + (on ? d.bg : d.tint) + '">' +
-        '<b>' + d.key + '</b><small>' + sub + '</small></button>';
-    }).join('');
+      var btn = tabs.children[i];
+      btn.setAttribute('aria-pressed', String(on));
+      btn.style.background = on ? d.bg : d.tint;
+      btn.querySelector('small').textContent = isDone(v) ? '全達成' : v.n > 0 ? v.n + '回' : '—';
+    });
 
     var v = get(song.id, openTab);
     var score = $('scoreBtn');
@@ -406,7 +414,8 @@
     play.className = v.p ? 'is-on' : '';
     play.setAttribute('aria-label', '回数 ' + play.textContent);
 
-    $('countText').textContent = v.n + '回';
+    var input = $('countInput');
+    if (document.activeElement !== input) input.value = v.n;
   }
 
   function openSheet(id) {
@@ -485,6 +494,7 @@
     $('logoutBtn').addEventListener('click', logout);
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
+      if (document.activeElement === $('countInput')) { $('countInput').blur(); return; }
       if (!$('loginSheet').hidden) closeLogin();
       else if (openId !== null) closeSheet();
     });
@@ -494,6 +504,19 @@
     $('comboBtn').addEventListener('click', function () { var v = get(openId, openTab); update(openId, openTab, { c: (v.c + 1) % 4 }); });
     $('minusBtn').addEventListener('click', function () { var v = get(openId, openTab); update(openId, openTab, { n: Math.max(0, v.n - 1) }); });
     $('plusBtn').addEventListener('click', function () { var v = get(openId, openTab); update(openId, openTab, { n: v.n + 1 }); });
+
+    // プレイ回数は直接入力もできる(確定したときに保存)
+    $('countInput').addEventListener('change', function (e) {
+      var n = Math.floor(Number(e.target.value));
+      if (!isFinite(n) || n < 0) n = 0;
+      if (n > 9999) n = 9999;
+      e.target.value = n;
+      if (openId !== null && n !== get(openId, openTab).n) update(openId, openTab, { n: n });
+    });
+    $('countInput').addEventListener('focus', function (e) { e.target.select(); });
+    $('countInput').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') e.target.blur();
+    });
 
     // 画面を離れる前に、未保存の変更を送っておく
     document.addEventListener('visibilitychange', function () {

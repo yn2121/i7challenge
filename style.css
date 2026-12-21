@@ -149,6 +149,21 @@ button { border: 0; cursor: pointer; }
 .count-row > span { font-size: 13px; color: #3a404c; }
 .stepper { display: flex; align-items: center; gap: 6px; }
 .stepper button { width: 40px; height: 40px; border-radius: 6px; background: #ffffff; font-size: 18px; color: #3a404c; }
-.stepper span { min-width: 48px; text-align: center; font-size: 16px; font-weight: 700; }
+.count-input { display: flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 700; color: #3a404c; }
+.count-input input {
+  width: 72px;
+  height: 40px;
+  border: 0;
+  border-radius: 6px;
+  background: #ffffff;
+  text-align: center;
+  font-family: inherit;
+  font-size: 16px; /* 16px未満だとiPhoneで入力時に画面が拡大されるため */
+  font-weight: 700;
+  color: #1f2430;
+  -moz-appearance: textfield;
+}
+.count-input input::-webkit-outer-spin-button,
+.count-input input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 
 body.sheet-open { overflow: hidden; }
