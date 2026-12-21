@@ -1,0 +1,1993 @@
+[
+ {
+  "id": 1,
+  "title": "STARDOM GENIUS",
+  "kinds": [
+   "レインボーシティ編"
+  ],
+  "unit": "IDOLiSH7 TRIGGER Re:vale ŹOOĻ",
+  "filter": "その他"
+ },
+ {
+  "id": 2,
+  "title": "MY LiFE!",
+  "kinds": [
+   "レインボーシティ編"
+  ],
+  "unit": "IDOLiSH7",
+  "filter": "IDOLiSH7"
+ },
+ {
+  "id": 3,
+  "title": "Answer",
+  "kinds": [
+   "レインボーシティ編"
+  ],
+  "unit": "TRIGGER",
+  "filter": "TRIGGER"
+ },
+ {
+  "id": 4,
+  "title": "NAVIGATOR:",
+  "kinds": [
+   "レインボーシティ編"
+  ],
+  "unit": "Re:vale",
+  "filter": "Re:vale"
+ },
+ {
+  "id": 5,
+  "title": "New Sensation",
+  "kinds": [
+   "レインボーシティ編"
+  ],
+  "unit": "ŹOOĻ",
+  "filter": "ŹOOĻ"
+ },
+ {
+  "id": 6,
+  "title": "REINCARNATION",
+  "kinds": [
+   "レインボーシティ編"
+  ],
+  "unit": "TRIGGER",
+  "filter": "TRIGGER"
+ },
+ {
+  "id": 7,
+  "title": "オラシオン",
+  "kinds": [
+   "レインボーシティ編"
+  ],
+  "unit": "Re:vale",
+  "filter": "Re:vale"
+ },
+ {
+  "id": 8,
+  "title": "Unknown Despair",
+  "kinds": [
+   "レインボーシティ編"
+  ],
+  "unit": "ŹOOĻ",
+  "filter": "ŹOOĻ"
+ },
+ {
+  "id": 9,
+  "title": "エンドレルム",
+  "kinds": [
+   "レインボーシティ編"
+  ],
+  "unit": "IDOLiSH7",
+  "filter": "IDOLiSH7"
+ },
+ {
+  "id": 10,
+  "title": "MONSTER GENERATiON",
+  "kinds": [
+   "1部"
+  ],
+  "unit": "IDOLiSH7",
+  "filter": "IDOLiSH7"
+ },
+ {
+  "id": 11,
+  "title": "SECRET NIGHT",
+  "kinds": [
+   "1部"
+  ],
+  "unit": "TRIGGER",
+  "filter": "TRIGGER"
+ },
+ {
+  "id": 12,
+  "title": "Joker Flag",
+  "kinds": [
+   "1部"
+  ],
+  "unit": "IDOLiSH7",
+  "filter": "IDOLiSH7"
+ },
+ {
+  "id": 13,
+  "title": "miss you…",
+  "kinds": [
+   "1部"
+  ],
+  "unit": "MEZZO\"",
+  "filter": "MEZZO\""
+ },
+ {
+  "id": 14,
+  "title": "NATSU☆しようぜ!",
+  "kinds": [
+   "1部"
+  ],
+  "unit": "TRIGGER",
+  "filter": "TRIGGER"
+ },
+ {
+  "id": 15,
+  "title": "Fly away!",
+  "kinds": [
+   "1部"
+  ],
+  "unit": "IDOLiSH7",
+  "filter": "IDOLiSH7"
+ },
+ {
+  "id": 16,
+  "title": "ピタゴラス☆ファイター",
+  "kinds": [
+   "1部"
+  ],
+  "unit": "IDOLiSH7",
+  "filter": "IDOLiSH7"
+ },
+ {
+  "id": 17,
+  "title": "GOOD NIGHT AWESOME",
+  "kinds": [
+   "1部"
+  ],
+  "unit": "IDOLiSH7",
+  "filter": "IDOLiSH7"
+ },
+ {
+  "id": 18,
+  "title": "THE FUNKY UNIVERSE",
+  "kinds": [
+   "1部"
+  ],
+  "unit": "IDOLiSH7",
+  "filter": "IDOLiSH7"
+ },
+ {
+  "id": 19,
+  "title": "MEMORiES MELODiES",
+  "kinds": [
+   "1部"
+  ],
+  "unit": "IDOLiSH7",
+  "filter": "IDOLiSH7"
+ },
+ {
+  "id": 20,
+  "title": "Leopard Eyes",
+  "kinds": [
+   "1部"
+  ],
+  "unit": "TRIGGER",
+  "filter": "TRIGGER"
+ },
+ {
+  "id": 21,
+  "title": "Perfection Gimmick",
+  "kinds": [
+   "2部"
+  ],
+  "unit": "IDOLiSH7",
+  "filter": "IDOLiSH7"
+ },
+ {
+  "id": 22,
+  "title": "SILVER SKY",
+  "kinds": [
+   "2部"
+  ],
+  "unit": "Re:vale",
+  "filter": "Re:vale"
+ },
+ {
+  "id": 23,
+  "title": "恋のかけら",
+  "kinds": [
+   "2部"
+  ],
+  "unit": "MEZZO\"",
+  "filter": "MEZZO\""
+ },
+ {
+  "id": 24,
+  "title": "男子タルモノ!~MATSURI~",
+  "kinds": [
+   "2部"
+  ],
+  "unit": "ナギ・大和・三月・楽",
+  "filter": "その他"
+ },
+ {
+  "id": 25,
+  "title": "LOVE＆GAME",
+  "kinds": [
+   "2部"
+  ],
+  "unit": "環・壮五・龍之介",
+  "filter": "その他"
+ },
+ {
+  "id": 26,
+  "title": "RESTART POiNTER",
+  "kinds": [
+   "2部"
+  ],
+  "unit": "IDOLiSH7",
+  "filter": "IDOLiSH7"
+ },
+ {
+  "id": 27,
+  "title": "Last Dimension",
+  "kinds": [
+   "2部"
+  ],
+  "unit": "TRIGGER",
+  "filter": "TRIGGER"
+ },
+ {
+  "id": 28,
+  "title": "フレフレ!青春賛歌",
+  "kinds": [
+   "2部"
+  ],
+  "unit": "一織・陸・天",
+  "filter": "その他"
+ },
+ {
+  "id": 29,
+  "title": "Dis one.",
+  "kinds": [
+   "2部"
+  ],
+  "unit": "Re:vale",
+  "filter": "Re:vale"
+ },
+ {
+  "id": 30,
+  "title": "Sakura Message",
+  "kinds": [
+   "3部"
+  ],
+  "unit": "IDOLiSH7",
+  "filter": "IDOLiSH7"
+ },
+ {
+  "id": 31,
+  "title": "NO DOUBT",
+  "kinds": [
+   "3部"
+  ],
+  "unit": "Re:vale",
+  "filter": "Re:vale"
+ },
+ {
+  "id": 32,
+  "title": "未完成な僕ら",
+  "kinds": [
+   "3部"
+  ],
+  "unit": "折笠千斗 大神万理",
+  "filter": "その他"
+ },
+ {
+  "id": 33,
+  "title": "Poisonous Gangster",
+  "kinds": [
+   "3部"
+  ],
+  "unit": "ŹOOĻ",
+  "filter": "ŹOOĻ"
+ },
+ {
+  "id": 34,
+  "title": "願いはShine On The Sea 十龍之介SoloVer.",
+  "kinds": [
+   "3部",
+   "ソロ曲"
+  ],
+  "unit": "十 龍之介",
+  "filter": ""
+ },
+ {
+  "id": 35,
+  "title": "願いはShine On The Sea",
+  "kinds": [
+   "3部"
+  ],
+  "unit": "TRIGGER",
+  "filter": "TRIGGER"
+ },
+ {
+  "id": 36,
+  "title": "In the meantime",
+  "kinds": [
+   "3部"
+  ],
+  "unit": "TRIGGER",
+  "filter": "TRIGGER"
+ },
+ {
+  "id": 37,
+  "title": "Dear Butterfly",
+  "kinds": [
+   "3部"
+  ],
+  "unit": "MEZZO\"",
+  "filter": "MEZZO\""
+ },
+ {
+  "id": 38,
+  "title": "太陽のEsperanza",
+  "kinds": [
+   "3部"
+  ],
+  "unit": "Re:vale",
+  "filter": "Re:vale"
+ },
+ {
+  "id": 39,
+  "title": "Happy Days Creation!",
+  "kinds": [
+   "3部"
+  ],
+  "unit": "IDOLiSH7＆Re:vale",
+  "filter": "その他"
+ },
+ {
+  "id": 40,
+  "title": "DAYBREAK INTERLUDE",
+  "kinds": [
+   "3部"
+  ],
+  "unit": "TRIGGER",
+  "filter": "TRIGGER"
+ },
+ {
+  "id": 41,
+  "title": "ナナツイロ REALiZE",
+  "kinds": [
+   "3部"
+  ],
+  "unit": "IDOLiSH7",
+  "filter": "IDOLiSH7"
+ },
+ {
+  "id": 42,
+  "title": "永遠性理論",
+  "kinds": [
+   "4部"
+  ],
+  "unit": "Re:vale",
+  "filter": "Re:vale"
+ },
+ {
+  "id": 43,
+  "title": "解決ミステリー",
+  "kinds": [
+   "4部"
+  ],
+  "unit": "IDOLiSH7",
+  "filter": "IDOLiSH7"
+ },
+ {
+  "id": 44,
+  "title": "Monologue Note",
+  "kinds": [
+   "4部",
+   "ソロ曲"
+  ],
+  "unit": "逢坂 壮五",
+  "filter": ""
+ },
+ {
+  "id": 45,
+  "title": "ZONE OF OVERLAP",
+  "kinds": [
+   "4部"
+  ],
+  "unit": "ŹOOĻ",
+  "filter": "ŹOOĻ"
+ },
+ {
+  "id": 46,
+  "title": "Crescent rise",
+  "kinds": [
+   "4部"
+  ],
+  "unit": "TRIGGER",
+  "filter": "TRIGGER"
+ },
+ {
+  "id": 47,
+  "title": "ハツコイリズム",
+  "kinds": [
+   "4部"
+  ],
+  "unit": "IDOLiSH7",
+  "filter": "IDOLiSH7"
+ },
+ {
+  "id": 48,
+  "title": "Forever Note",
+  "kinds": [
+   "4部"
+  ],
+  "unit": "MEZZO\"",
+  "filter": "MEZZO\""
+ },
+ {
+  "id": 49,
+  "title": "Re-raise",
+  "kinds": [
+   "4部"
+  ],
+  "unit": "Re:vale",
+  "filter": "Re:vale"
+ },
+ {
+  "id": 50,
+  "title": "My Friend",
+  "kinds": [
+   "4部"
+  ],
+  "unit": "IDOLiSH7",
+  "filter": "IDOLiSH7"
+ },
+ {
+  "id": 51,
+  "title": "Treasure!",
+  "kinds": [
+   "4部"
+  ],
+  "unit": "TRIGGER",
+  "filter": "TRIGGER"
+ },
+ {
+  "id": 52,
+  "title": "Mr.AFFECTiON",
+  "kinds": [
+   "4部"
+  ],
+  "unit": "IDOLiSH7",
+  "filter": "IDOLiSH7"
+ },
+ {
+  "id": 53,
+  "title": "Bang!Bang!Bang!",
+  "kinds": [
+   "4部"
+  ],
+  "unit": "ŹOOĻ",
+  "filter": "ŹOOĻ"
+ },
+ {
+  "id": 54,
+  "title": "t(w)o…",
+  "kinds": [
+   "4部"
+  ],
+  "unit": "Re:vale",
+  "filter": "Re:vale"
+ },
+ {
+  "id": 55,
+  "title": "マロウブルー",
+  "kinds": [
+   "5部"
+  ],
+  "unit": "IDOLiSH7",
+  "filter": "IDOLiSH7"
+ },
+ {
+  "id": 56,
+  "title": "Survivor",
+  "kinds": [
+   "5部"
+  ],
+  "unit": "ŹOOĻ",
+  "filter": "ŹOOĻ"
+ },
+ {
+  "id": 57,
+  "title": "SUISAI",
+  "kinds": [
+   "5部"
+  ],
+  "unit": "TRIGGER",
+  "filter": "TRIGGER"
+ },
+ {
+  "id": 58,
+  "title": "ココロ、ハレ晴レ",
+  "kinds": [
+   "5部"
+  ],
+  "unit": "Re:vale",
+  "filter": "Re:vale"
+ },
+ {
+  "id": 59,
+  "title": "Phenomenon",
+  "kinds": [
+   "5部"
+  ],
+  "unit": "楽・龍之介",
+  "filter": "その他"
+ },
+ {
+  "id": 60,
+  "title": "Incomplete Ruler",
+  "kinds": [
+   "5部"
+  ],
+  "unit": "天・陸",
+  "filter": "その他"
+ },
+ {
+  "id": 61,
+  "title": "キズナ",
+  "kinds": [
+   "6部"
+  ],
+  "unit": "MEZZO\"",
+  "filter": "MEZZO\""
+ },
+ {
+  "id": 62,
+  "title": "Utopia",
+  "kinds": [
+   "6部"
+  ],
+  "unit": "ŹOOĻ",
+  "filter": "ŹOOĻ"
+ },
+ {
+  "id": 63,
+  "title": "TOMORROW EViDENCE",
+  "kinds": [
+   "6部"
+  ],
+  "unit": "IDOLiSH7",
+  "filter": "IDOLiSH7"
+ },
+ {
+  "id": 64,
+  "title": "BE AUTHENTIC",
+  "kinds": [
+   "6部"
+  ],
+  "unit": "TRIGGER",
+  "filter": "TRIGGER"
+ },
+ {
+  "id": 65,
+  "title": "YOUR RHAPSODY",
+  "kinds": [
+   "6部"
+  ],
+  "unit": "Re:vale",
+  "filter": "Re:vale"
+ },
+ {
+  "id": 66,
+  "title": "NATSU☆しようぜ!",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "IDOLiSH7",
+  "filter": "IDOLiSH7"
+ },
+ {
+  "id": 67,
+  "title": "NATSU☆しようぜ!",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "IDOLiSH7 feat.TRIGGER",
+  "filter": "その他"
+ },
+ {
+  "id": 68,
+  "title": "THANK YOU FOR YOUR EVERYTHING!",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "IDOLiSH7",
+  "filter": "IDOLiSH7"
+ },
+ {
+  "id": 69,
+  "title": "TO MY DEAREST",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "Re:vale",
+  "filter": "Re:vale"
+ },
+ {
+  "id": 70,
+  "title": "月明かりイルミネイト",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "MEZZO\"",
+  "filter": "MEZZO\""
+ },
+ {
+  "id": 71,
+  "title": "LOOK AT…",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "ŹOOĻ",
+  "filter": "ŹOOĻ"
+ },
+ {
+  "id": 72,
+  "title": "WiSH VOYAGE",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "IDOLiSH7",
+  "filter": "IDOLiSH7"
+ },
+ {
+  "id": 73,
+  "title": "Heavenly Visitor",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "TRIGGER",
+  "filter": "TRIGGER"
+ },
+ {
+  "id": 74,
+  "title": "Dancing∞BEAT!!",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "IDOLiSH7",
+  "filter": "IDOLiSH7"
+ },
+ {
+  "id": 75,
+  "title": "雨",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "MEZZO\"",
+  "filter": "MEZZO\""
+ },
+ {
+  "id": 76,
+  "title": "奇跡",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "Re:vale",
+  "filter": "Re:vale"
+ },
+ {
+  "id": 77,
+  "title": "DIAMOND FUSION",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "TRIGGER",
+  "filter": "TRIGGER"
+ },
+ {
+  "id": 78,
+  "title": "幸せでいて",
+  "kinds": [
+   "ソロ曲"
+  ],
+  "unit": "八乙女 楽",
+  "filter": ""
+ },
+ {
+  "id": 79,
+  "title": "U COMPLETE ME",
+  "kinds": [
+   "ソロ曲"
+  ],
+  "unit": "九条 天",
+  "filter": ""
+ },
+ {
+  "id": 80,
+  "title": "Riskyな彼女",
+  "kinds": [
+   "ソロ曲"
+  ],
+  "unit": "十 龍之介",
+  "filter": ""
+ },
+ {
+  "id": 81,
+  "title": "星屑マジック",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "Re:vale",
+  "filter": "Re:vale"
+ },
+ {
+  "id": 82,
+  "title": "DESTINY",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "TRIGGER",
+  "filter": "TRIGGER"
+ },
+ {
+  "id": 83,
+  "title": "PARTY TIME TOGETHER",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "IDOLiSH7",
+  "filter": "IDOLiSH7"
+ },
+ {
+  "id": 84,
+  "title": "Welcome, Future World!!!",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "IDOLiSH7 TRIGGER Re:vale",
+  "filter": "その他"
+ },
+ {
+  "id": 85,
+  "title": "激情",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "Re:vale",
+  "filter": "Re:vale"
+ },
+ {
+  "id": 86,
+  "title": "Viva! Fantastic Life!!!!!!!",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "IDOLiSH7",
+  "filter": "IDOLiSH7"
+ },
+ {
+  "id": 87,
+  "title": "カレイドスコープ",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "MEZZO\"",
+  "filter": "MEZZO\""
+ },
+ {
+  "id": 88,
+  "title": "DiSCOVER THE FUTURE",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "IDOLiSH7",
+  "filter": "IDOLiSH7"
+ },
+ {
+  "id": 89,
+  "title": "ミライノーツを奏でて",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "Re:vale",
+  "filter": "Re:vale"
+ },
+ {
+  "id": 90,
+  "title": "4-ROAR",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "ŹOOĻ",
+  "filter": "ŹOOĻ"
+ },
+ {
+  "id": 91,
+  "title": "My Precious World",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "TRIGGER",
+  "filter": "TRIGGER"
+ },
+ {
+  "id": 92,
+  "title": "甘さひかえめ",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "MEZZO\"",
+  "filter": "MEZZO\""
+ },
+ {
+  "id": 93,
+  "title": "Everyday Yeah!",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "IDOLiSH7",
+  "filter": "IDOLiSH7"
+ },
+ {
+  "id": 94,
+  "title": "Fly! More Liberty",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "Re:vale",
+  "filter": "Re:vale"
+ },
+ {
+  "id": 95,
+  "title": "ササゲロ -You Are Mine-",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "ŹOOĻ",
+  "filter": "ŹOOĻ"
+ },
+ {
+  "id": 96,
+  "title": "Ache",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "ŹOOĻ",
+  "filter": "ŹOOĻ"
+ },
+ {
+  "id": 97,
+  "title": "VALIANT",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "TRIGGER",
+  "filter": "TRIGGER"
+ },
+ {
+  "id": 98,
+  "title": "バラツユ",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "TRIGGER",
+  "filter": "TRIGGER"
+ },
+ {
+  "id": 99,
+  "title": "THE POLiCY",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "IDOLiSH7",
+  "filter": "IDOLiSH7"
+ },
+ {
+  "id": 100,
+  "title": "PLACES",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "TRIGGER",
+  "filter": "TRIGGER"
+ },
+ {
+  "id": 101,
+  "title": "Unbalance Shadow",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "悠・巳波",
+  "filter": "ŹOOĻ"
+ },
+ {
+  "id": 102,
+  "title": "Drift driving",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "トウマ・虎於",
+  "filter": "ŹOOĻ"
+ },
+ {
+  "id": 103,
+  "title": "NAGISA Night Temperature",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "IDOLiSH7",
+  "filter": "IDOLiSH7"
+ },
+ {
+  "id": 104,
+  "title": "Smile Again",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "TRIGGER",
+  "filter": "TRIGGER"
+ },
+ {
+  "id": 105,
+  "title": "未来絵",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "MEZZO\"",
+  "filter": "MEZZO\""
+ },
+ {
+  "id": 106,
+  "title": "Tears Over ~この星の君と~",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "MEZZO\"",
+  "filter": "MEZZO\""
+ },
+ {
+  "id": 107,
+  "title": "Boys ＆ Girls",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "IDOLiSH7",
+  "filter": "IDOLiSH7"
+ },
+ {
+  "id": 108,
+  "title": "Everything is up to us",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "IDOLiSH7",
+  "filter": "IDOLiSH7"
+ },
+ {
+  "id": 109,
+  "title": "Period Color",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "Re:vale",
+  "filter": "Re:vale"
+ },
+ {
+  "id": 110,
+  "title": "Because Now!!",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "IDOLiSH7",
+  "filter": "IDOLiSH7"
+ },
+ {
+  "id": 111,
+  "title": "No Sacrifice",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "ŹOOĻ",
+  "filter": "ŹOOĻ"
+ },
+ {
+  "id": 112,
+  "title": "Radiance",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "TRIGGER",
+  "filter": "TRIGGER"
+ },
+ {
+  "id": 113,
+  "title": "Start Rec",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "Re:vale",
+  "filter": "Re:vale"
+ },
+ {
+  "id": 114,
+  "title": "HELLO CALLiNG",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "IDOLiSH7",
+  "filter": "IDOLiSH7"
+ },
+ {
+  "id": 115,
+  "title": "NEVER LOSE, MY RULE",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "ŹOOĻ",
+  "filter": "ŹOOĻ"
+ },
+ {
+  "id": 116,
+  "title": "Hidden Region",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "TRIGGER",
+  "filter": "TRIGGER"
+ },
+ {
+  "id": 117,
+  "title": "WONDER LiGHT",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "IDOLiSH7",
+  "filter": "IDOLiSH7"
+ },
+ {
+  "id": 118,
+  "title": "Storyteller",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "Re:vale",
+  "filter": "Re:vale"
+ },
+ {
+  "id": 119,
+  "title": "夢雫",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "Re:vale",
+  "filter": "Re:vale"
+ },
+ {
+  "id": 120,
+  "title": "IMPERIAL CHAIN",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "ŹOOĻ",
+  "filter": "ŹOOĻ"
+ },
+ {
+  "id": 121,
+  "title": "Murky Oath",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "ŹOOĻ",
+  "filter": "ŹOOĻ"
+ },
+ {
+  "id": 122,
+  "title": "Ardor Life",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "IDOLiSH7",
+  "filter": "IDOLiSH7"
+ },
+ {
+  "id": 123,
+  "title": "BLACK TIGER",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "ŹOOĻ",
+  "filter": "ŹOOĻ"
+ },
+ {
+  "id": 124,
+  "title": "Insomnia",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "ŹOOĻ",
+  "filter": "ŹOOĻ"
+ },
+ {
+  "id": 125,
+  "title": "SUNRIZE",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "ŹOOĻ",
+  "filter": "ŹOOĻ"
+ },
+ {
+  "id": 126,
+  "title": "RIDING",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "ŹOOĻ",
+  "filter": "ŹOOĻ"
+ },
+ {
+  "id": 127,
+  "title": "Now ＆ Then",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "Re:vale",
+  "filter": "Re:vale"
+ },
+ {
+  "id": 128,
+  "title": "アヤナスピネル",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "IDOLiSH7",
+  "filter": "IDOLiSH7"
+ },
+ {
+  "id": 129,
+  "title": "Day/Night DiSCO",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "IDOLiSH7",
+  "filter": "IDOLiSH7"
+ },
+ {
+  "id": 130,
+  "title": "NiGHTFALL",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "IDOLiSH7",
+  "filter": "IDOLiSH7"
+ },
+ {
+  "id": 131,
+  "title": "BEAUTIFUL PRAYER",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "TRIGGER",
+  "filter": "TRIGGER"
+ },
+ {
+  "id": 132,
+  "title": "Journey",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "Re:vale",
+  "filter": "Re:vale"
+ },
+ {
+  "id": 133,
+  "title": "STRONGER ＆ STRONGER",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "ŹOOĻ",
+  "filter": "ŹOOĻ"
+ },
+ {
+  "id": 134,
+  "title": "Pieces of The World",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "IDOLiSH7 TRIGGER Re:vale ŹOOĻ",
+  "filter": "その他"
+ },
+ {
+  "id": 135,
+  "title": "Last Dimension (Symphonic Edition)",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "TRIGGER",
+  "filter": "TRIGGER"
+ },
+ {
+  "id": 136,
+  "title": "輪舞",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "ŹOOĻ",
+  "filter": "ŹOOĻ"
+ },
+ {
+  "id": 137,
+  "title": "EVOLUTION",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "TRIGGER",
+  "filter": "TRIGGER"
+ },
+ {
+  "id": 138,
+  "title": "CONQUEROR",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "ŹOOĻ",
+  "filter": "ŹOOĻ"
+ },
+ {
+  "id": 139,
+  "title": "DOMINO",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "ŹOOĻ",
+  "filter": "ŹOOĻ"
+ },
+ {
+  "id": 140,
+  "title": "Encounter Love Song",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "IDOLiSH7",
+  "filter": "IDOLiSH7"
+ },
+ {
+  "id": 141,
+  "title": "KISS IN THE MUSIC",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "TRIGGER",
+  "filter": "TRIGGER"
+ },
+ {
+  "id": 142,
+  "title": "compass",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "Re:vale",
+  "filter": "Re:vale"
+ },
+ {
+  "id": 143,
+  "title": "FIRE",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "ŹOOĻ",
+  "filter": "ŹOOĻ"
+ },
+ {
+  "id": 144,
+  "title": "Take my rose",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "TEA take",
+  "filter": "その他"
+ },
+ {
+  "id": 145,
+  "title": "Chameleon",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "Chameleon Chill",
+  "filter": "その他"
+ },
+ {
+  "id": 146,
+  "title": "Good Good Games",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "PLAY GAME!!",
+  "filter": "その他"
+ },
+ {
+  "id": 147,
+  "title": "ネバーグリーン",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "GREEN BUBBLE",
+  "filter": "その他"
+ },
+ {
+  "id": 148,
+  "title": "ONE dream",
+  "kinds": [
+   "ソロ曲"
+  ],
+  "unit": "和泉 一織",
+  "filter": ""
+ },
+ {
+  "id": 149,
+  "title": "Love two you",
+  "kinds": [
+   "ソロ曲"
+  ],
+  "unit": "二階堂 大和",
+  "filter": ""
+ },
+ {
+  "id": 150,
+  "title": "三日月のヴェール",
+  "kinds": [
+   "ソロ曲"
+  ],
+  "unit": "和泉 三月",
+  "filter": ""
+ },
+ {
+  "id": 151,
+  "title": "Four Leaf Ring",
+  "kinds": [
+   "ソロ曲"
+  ],
+  "unit": "四葉 環",
+  "filter": ""
+ },
+ {
+  "id": 152,
+  "title": "Maybe",
+  "kinds": [
+   "ソロ曲"
+  ],
+  "unit": "逢坂 壮五",
+  "filter": ""
+ },
+ {
+  "id": 153,
+  "title": "June is Natural",
+  "kinds": [
+   "ソロ曲"
+  ],
+  "unit": "六弥 ナギ",
+  "filter": ""
+ },
+ {
+  "id": 154,
+  "title": "SEPTET for…",
+  "kinds": [
+   "ソロ曲"
+  ],
+  "unit": "七瀬 陸",
+  "filter": ""
+ },
+ {
+  "id": 155,
+  "title": "Up to the nines",
+  "kinds": [
+   "ソロ曲"
+  ],
+  "unit": "九条 天",
+  "filter": ""
+ },
+ {
+  "id": 156,
+  "title": "アソシエイト",
+  "kinds": [
+   "ソロ曲"
+  ],
+  "unit": "八乙女 楽",
+  "filter": ""
+ },
+ {
+  "id": 157,
+  "title": "my 10plate",
+  "kinds": [
+   "ソロ曲"
+  ],
+  "unit": "十 龍之介",
+  "filter": ""
+ },
+ {
+  "id": 158,
+  "title": "100%ハピネス",
+  "kinds": [
+   "ソロ曲"
+  ],
+  "unit": "百",
+  "filter": ""
+ },
+ {
+  "id": 159,
+  "title": "千年先もずっと…",
+  "kinds": [
+   "ソロ曲"
+  ],
+  "unit": "千",
+  "filter": ""
+ },
+ {
+  "id": 160,
+  "title": "Wonderful Octave -Iori ver.-",
+  "kinds": [
+   "ソロ曲"
+  ],
+  "unit": "和泉 一織",
+  "filter": ""
+ },
+ {
+  "id": 161,
+  "title": "Wonderful Octave -Yamato ver.-",
+  "kinds": [
+   "ソロ曲"
+  ],
+  "unit": "二階堂 大和",
+  "filter": ""
+ },
+ {
+  "id": 162,
+  "title": "Wonderful Octave -Mitsuki ver.-",
+  "kinds": [
+   "ソロ曲"
+  ],
+  "unit": "和泉 三月",
+  "filter": ""
+ },
+ {
+  "id": 163,
+  "title": "Wonderful Octave -Tamaki ver.-",
+  "kinds": [
+   "ソロ曲"
+  ],
+  "unit": "四葉 環",
+  "filter": ""
+ },
+ {
+  "id": 164,
+  "title": "Wonderful Octave -Sogo ver.-",
+  "kinds": [
+   "ソロ曲"
+  ],
+  "unit": "逢坂 壮五",
+  "filter": ""
+ },
+ {
+  "id": 165,
+  "title": "Wonderful Octave -Nagi ver.-",
+  "kinds": [
+   "ソロ曲"
+  ],
+  "unit": "六弥 ナギ",
+  "filter": ""
+ },
+ {
+  "id": 166,
+  "title": "Wonderful Octave -Riku ver.-",
+  "kinds": [
+   "ソロ曲"
+  ],
+  "unit": "七瀬 陸",
+  "filter": ""
+ },
+ {
+  "id": 167,
+  "title": "Wonderful Octave -Tenn ver.-",
+  "kinds": [
+   "ソロ曲"
+  ],
+  "unit": "九条 天",
+  "filter": ""
+ },
+ {
+  "id": 168,
+  "title": "Wonderful Octave -Gaku ver.-",
+  "kinds": [
+   "ソロ曲"
+  ],
+  "unit": "八乙女 楽",
+  "filter": ""
+ },
+ {
+  "id": 169,
+  "title": "Wonderful Octave -Ryunosuke ver.-",
+  "kinds": [
+   "ソロ曲"
+  ],
+  "unit": "十 龍之介",
+  "filter": ""
+ },
+ {
+  "id": 170,
+  "title": "Wonderful Octave -Momo ver.-",
+  "kinds": [
+   "ソロ曲"
+  ],
+  "unit": "百",
+  "filter": ""
+ },
+ {
+  "id": 171,
+  "title": "Wonderful Octave -Yuki ver.-",
+  "kinds": [
+   "ソロ曲"
+  ],
+  "unit": "千",
+  "filter": ""
+ },
+ {
+  "id": 172,
+  "title": "Wonderful Octave -Torao ver.-",
+  "kinds": [
+   "ソロ曲"
+  ],
+  "unit": "御堂 虎於",
+  "filter": ""
+ },
+ {
+  "id": 173,
+  "title": "Wonderful Octave -Minami ver.-",
+  "kinds": [
+   "ソロ曲"
+  ],
+  "unit": "棗 巳波",
+  "filter": ""
+ },
+ {
+  "id": 174,
+  "title": "Wonderful Octave -Toma ver.-",
+  "kinds": [
+   "ソロ曲"
+  ],
+  "unit": "狗丸 トウマ",
+  "filter": ""
+ },
+ {
+  "id": 175,
+  "title": "Wonderful Octave -Haruka ver.-",
+  "kinds": [
+   "ソロ曲"
+  ],
+  "unit": "亥清 悠",
+  "filter": ""
+ },
+ {
+  "id": 176,
+  "title": "午前4時のDusty Love",
+  "kinds": [
+   "ソロ曲"
+  ],
+  "unit": "御堂 虎於",
+  "filter": ""
+ },
+ {
+  "id": 177,
+  "title": "Dejavu",
+  "kinds": [
+   "ソロ曲"
+  ],
+  "unit": "棗 巳波",
+  "filter": ""
+ },
+ {
+  "id": 178,
+  "title": "Endless",
+  "kinds": [
+   "ソロ曲"
+  ],
+  "unit": "狗丸 トウマ",
+  "filter": ""
+ },
+ {
+  "id": 179,
+  "title": "Labyrinth",
+  "kinds": [
+   "ソロ曲"
+  ],
+  "unit": "亥清 悠",
+  "filter": ""
+ },
+ {
+  "id": 180,
+  "title": "Polished",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "一織・三月・陸",
+  "filter": "その他"
+ },
+ {
+  "id": 181,
+  "title": "Unfoggy Sight",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "大和・一織・環",
+  "filter": "その他"
+ },
+ {
+  "id": 182,
+  "title": "ALL ABOARD☆",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "三月・大和・壮五",
+  "filter": "その他"
+ },
+ {
+  "id": 183,
+  "title": "Don't Analyze Me",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "虎於・巳波",
+  "filter": "その他"
+ },
+ {
+  "id": 184,
+  "title": "ハルノヨノユメ",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "環・三月・ナギ",
+  "filter": "その他"
+ },
+ {
+  "id": 185,
+  "title": "Crescendo",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "壮五・環・陸",
+  "filter": "その他"
+ },
+ {
+  "id": 186,
+  "title": "FANTASY",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "巳波・トウマ",
+  "filter": "その他"
+ },
+ {
+  "id": 187,
+  "title": "Touch my magic",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "ナギ・一織・壮五",
+  "filter": "その他"
+ },
+ {
+  "id": 188,
+  "title": "Sunny day smile!",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "陸・大和・ナギ",
+  "filter": "その他"
+ },
+ {
+  "id": 189,
+  "title": "I believe in…",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "天・楽",
+  "filter": "その他"
+ },
+ {
+  "id": 190,
+  "title": "Captivate Time",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "楽・龍之介",
+  "filter": "その他"
+ },
+ {
+  "id": 191,
+  "title": "Four Seasons Blue",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "龍之介・天",
+  "filter": "その他"
+ },
+ {
+  "id": 192,
+  "title": "Get in the groove",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "百・千",
+  "filter": "その他"
+ },
+ {
+  "id": 193,
+  "title": "Heart to Heart",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "トウマ・悠",
+  "filter": "その他"
+ },
+ {
+  "id": 194,
+  "title": "蒼く",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "悠・虎於",
+  "filter": "その他"
+ },
+ {
+  "id": 195,
+  "title": "Can't Stop Emotion",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "千・百",
+  "filter": "その他"
+ },
+ {
+  "id": 196,
+  "title": "Binary Vampire",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "Re:vale",
+  "filter": "Re:vale"
+ },
+ {
+  "id": 197,
+  "title": "MEDiUM",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "IDOLiSH7",
+  "filter": "IDOLiSH7"
+ },
+ {
+  "id": 198,
+  "title": "What You Want",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "ŹOOĻ",
+  "filter": "ŹOOĻ"
+ },
+ {
+  "id": 199,
+  "title": "ESCAPE FROM NOW",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "TRIGGER",
+  "filter": "TRIGGER"
+ },
+ {
+  "id": 200,
+  "title": "BE WITH YOU",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "IDOLiSH7",
+  "filter": "IDOLiSH7"
+ },
+ {
+  "id": 201,
+  "title": "Crz Love",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "IDOLiSH7",
+  "filter": "IDOLiSH7"
+ },
+ {
+  "id": 202,
+  "title": "Triple Down",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "TRIGGER",
+  "filter": "TRIGGER"
+ },
+ {
+  "id": 203,
+  "title": "SOL",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "TRIGGER",
+  "filter": "TRIGGER"
+ },
+ {
+  "id": 204,
+  "title": "Tenuto",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "Re:vale",
+  "filter": "Re:vale"
+ },
+ {
+  "id": 205,
+  "title": "It's ALL-for you-",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "Re:vale",
+  "filter": "Re:vale"
+ },
+ {
+  "id": 206,
+  "title": "カラフル",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "MEZZO\"",
+  "filter": "MEZZO\""
+ },
+ {
+  "id": 207,
+  "title": "Smile Navigation",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "MEZZO\"",
+  "filter": "MEZZO\""
+ },
+ {
+  "id": 208,
+  "title": "フォトフレーム",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "MEZZO\"",
+  "filter": "MEZZO\""
+ },
+ {
+  "id": 209,
+  "title": "UNFOLDiNG HARMONY",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "IDOLiSH7",
+  "filter": "IDOLiSH7"
+ },
+ {
+  "id": 210,
+  "title": "BREAK THE LIMITATION",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "ŹOOĻ",
+  "filter": "ŹOOĻ"
+ },
+ {
+  "id": 211,
+  "title": "Empathy",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "TRIGGER",
+  "filter": "TRIGGER"
+ },
+ {
+  "id": 212,
+  "title": "らせん",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "Re:vale",
+  "filter": "Re:vale"
+ },
+ {
+  "id": 213,
+  "title": "Anyway and everyway",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "Re:vale",
+  "filter": "Re:vale"
+ },
+ {
+  "id": 214,
+  "title": "双曲線ミラージュ",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "Re:vale",
+  "filter": "Re:vale"
+ },
+ {
+  "id": 215,
+  "title": "Resonant Pulses",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "IDOLiSH7",
+  "filter": "IDOLiSH7"
+ },
+ {
+  "id": 216,
+  "title": "Black Toccata",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "ŹOOĻ",
+  "filter": "ŹOOĻ"
+ },
+ {
+  "id": 217,
+  "title": "OVERCAST",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "Re:vale",
+  "filter": "Re:vale"
+ },
+ {
+  "id": 218,
+  "title": "Ritornello",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "ŹOOĻ",
+  "filter": "ŹOOĻ"
+ },
+ {
+  "id": 219,
+  "title": "Panorama",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "TRIGGER",
+  "filter": "TRIGGER"
+ },
+ {
+  "id": 220,
+  "title": "i know you",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "IDOLiSH7",
+  "filter": "IDOLiSH7"
+ },
+ {
+  "id": 221,
+  "title": "Night Bloom",
+  "kinds": [
+   "特別曲"
+  ],
+  "unit": "TRIGGER",
+  "filter": "TRIGGER"
+ }
+]
