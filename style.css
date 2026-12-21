@@ -27,6 +27,8 @@ button { border: 0; cursor: pointer; }
 .account { margin-left: auto; display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
 .save-status { margin: 0; font-size: 12px; color: #4b5260; }
 .user-name { font-size: 12px; font-weight: 700; color: #234a8f; background: #e4ecfb; border-radius: 6px; padding: 4px 8px; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.head-link { font-size: 12px; color: #234a8f; text-decoration: none; padding: 6px 2px; }
+.head-link:hover { text-decoration: underline; }
 .account-btn { height: 32px; padding: 0 10px; border-radius: 6px; background: #eef0f4; color: #3a404c; font-size: 13px; }
 .notice { max-width: 640px; margin: 0 auto; padding: 8px 16px; font-size: 12px; color: #7a3f00; background: #fdeedd; }
 .login-panel p { margin: 0; font-size: 13px; color: #3a404c; }
@@ -84,7 +86,25 @@ button { border: 0; cursor: pointer; }
 .empty { text-align: center; font-size: 13px; color: #5b6270; margin: 24px 0; }
 
 .site-footer { padding: 16px 16px 32px; }
-.site-footer p { margin: 0; font-size: 11px; color: #5b6270; }
+.site-footer p { margin: 0 0 6px; font-size: 11px; color: #5b6270; }
+.site-footer a { color: #234a8f; }
+
+/* 使い方・このサイトについて */
+.page { max-width: 640px; margin: 0 auto; padding: 8px 16px 32px; }
+.back-link { display: inline-block; margin: 12px 0 4px; font-size: 13px; color: #234a8f; text-decoration: none; }
+.page h2 { margin: 16px 0 4px; font-size: 18px; }
+.page section { padding: 16px 0; border-bottom: 1px solid #e6e8ee; }
+.page h3 { margin: 0 0 8px; font-size: 15px; color: #234a8f; }
+.page h4 { margin: 12px 0 4px; font-size: 13px; }
+.page p, .page li { font-size: 13px; color: #2b2f38; }
+.page p { margin: 0 0 8px; }
+.page ul, .page ol { margin: 0 0 8px; padding-left: 1.4em; }
+.page li { margin-bottom: 4px; }
+.page .note { font-size: 12px; color: #4b5260; background: #f5f6f8; border-radius: 8px; padding: 10px 12px; }
+.page a { color: #234a8f; }
+.page table { width: 100%; border-collapse: collapse; margin: 4px 0 8px; font-size: 13px; }
+.page th, .page td { text-align: left; padding: 6px 4px; border-bottom: 1px solid #e6e8ee; vertical-align: top; }
+.page th { white-space: nowrap; font-weight: 700; color: #3a404c; }
 
 .sheet { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; justify-content: flex-end; }
 .sheet[hidden] { display: none; }

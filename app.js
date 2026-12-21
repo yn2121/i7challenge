@@ -216,7 +216,9 @@
       $('loginMessage').textContent = 'Googleの読み込み中です。少し待ってから開き直してください。';
       return;
     }
-    google.accounts.id.initialize({ client_id: CLIENT_ID, callback: handleCredential });
+    // i7cardと同じく、ログインの案内(prompt)とGoogleのボタンの両方を出す
+    google.accounts.id.initialize({ client_id: CLIENT_ID, callback: handleCredential, auto_select: true });
+    google.accounts.id.prompt();
     google.accounts.id.renderButton($('googleBtn'), { locale: 'ja', text: 'signin_with', shape: 'rectangular' });
   }
   function closeLogin() {
