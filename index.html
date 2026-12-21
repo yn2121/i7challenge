@@ -13,8 +13,14 @@
     <h1>i7challenge tracker</h1>
     <p>非公式ファンツール</p>
   </div>
-  <p class="save-status" id="saveStatus" aria-live="polite"></p>
+  <div class="account">
+    <p class="save-status" id="saveStatus" aria-live="polite"></p>
+    <span class="user-name" id="userName" hidden></span>
+    <button type="button" class="account-btn" id="loginOpenBtn">ログイン</button>
+    <button type="button" class="account-btn" id="logoutBtn" hidden>ログアウト</button>
+  </div>
 </header>
+<p class="notice" id="notice" hidden></p>
 
 <main>
   <section class="progress" aria-label="全達成の数">
@@ -76,6 +82,21 @@
   </section>
 </div>
 
+<div class="sheet" id="loginSheet" hidden>
+  <button type="button" class="sheet-backdrop" id="loginBackdrop" aria-label="閉じる"></button>
+  <section class="sheet-panel login-panel" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="sheet-head">
+      <h2 id="loginTitle">Googleでログイン</h2>
+      <button type="button" class="close-btn" id="loginCloseBtn">閉じる</button>
+    </div>
+    <p>ログインすると、どの端末からでも同じ記録を見られます。ログインしなくても、この端末の中だけで記録できます。</p>
+    <p class="privacy">ログインで使うのは、お名前とGoogleのユーザーIDだけです。メールアドレスはGoogleから届くデータに含まれますが、使用も保存もしません。パスワードやドライブの中身は取得できません。</p>
+    <p class="login-message" id="loginMessage" aria-live="polite"></p>
+    <div class="google-btn" id="googleBtn"></div>
+  </section>
+</div>
+
+<script src="https://accounts.google.com/gsi/client" async></script>
 <script src="app.js"></script>
 </body>
 </html>

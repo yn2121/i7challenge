@@ -17,13 +17,22 @@ button { border: 0; cursor: pointer; }
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 8px 12px;
   padding: 14px 16px 12px;
   border-bottom: 2px solid #2563eb;
 }
-.brand h1 { margin: 0; font-size: 20px; font-weight: 700; color: #234a8f; line-height: 1.25; }
+.brand h1 { margin: 0; white-space: nowrap; font-size: 20px; font-weight: 700; color: #234a8f; line-height: 1.25; }
 .brand p { margin: 2px 0 0; font-size: 12px; font-weight: 700; color: #3a404c; }
-.save-status { margin: 4px 0 0; font-size: 12px; color: #4b5260; }
+.account { margin-left: auto; display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
+.save-status { margin: 0; font-size: 12px; color: #4b5260; }
+.user-name { font-size: 12px; font-weight: 700; color: #234a8f; background: #e4ecfb; border-radius: 6px; padding: 4px 8px; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-btn { height: 32px; padding: 0 10px; border-radius: 6px; background: #eef0f4; color: #3a404c; font-size: 13px; }
+.notice { max-width: 640px; margin: 0 auto; padding: 8px 16px; font-size: 12px; color: #7a3f00; background: #fdeedd; }
+.login-panel p { margin: 0; font-size: 13px; color: #3a404c; }
+.login-panel .privacy { font-size: 12px; color: #5b6270; background: #f5f6f8; border-radius: 8px; padding: 10px 12px; }
+.login-message { min-height: 1em; color: #7a3f00 !important; }
+.google-btn { display: flex; justify-content: center; min-height: 44px; }
 
 .progress { padding: 14px 16px 10px; background: #f5f6f8; }
 .progress-head { display: flex; justify-content: space-between; align-items: baseline; }

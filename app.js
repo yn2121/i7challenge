@@ -1,6 +1,12 @@
 (function () {
   'use strict';
 
+  // =====================================================
+  // 設定
+  // =====================================================
+  var GAS_URL = 'https://script.google.com/macros/s/AKfycbz8FDKHU5oPwLT6Z_AhU9nzNwwi5i3xXOdeXq0fqyL_kmnu4Xs_8Y4r1o50bWuz6u4SOQ/exec';
+  var CLIENT_ID = '464379591833-6pq6rdoid80rp1ftnepc9mm5b3vrku0i.apps.googleusercontent.com';
+
   var DIFFS = [
     { key: 'EASY', bg: '#3f7d1c', tint: '#dcefcf', mid: '#a5cf86' },
     { key: 'NORMAL', bg: '#0f7d72', tint: '#cdeeea', mid: '#86cfc6' },
@@ -15,12 +21,28 @@
   var COMBO = ['未', 'クリア', 'フルコン', 'パフェコン'];
   // プルダウンでの表示だけ短くする(値はシートと同じ)
   var SHORT_LABELS = { 'レインボーシティ編': 'レインボー' };
-  var STORE_KEY = 'i7challenge.progress.v1';
+
+  var GUEST_KEY = 'i7challenge.progress.v1';   // ログインしていないときの記録
+  var USER_KEY = 'i7challenge.user.v1';        // ログイン中の人 { id, name, token }
+  var CACHE_KEY = 'i7challenge.cache.v1';      // ログイン中の記録の控え
+  var PENDING_KEY = 'i7challenge.pending.v1';  // まだサーバーに保存できていない変更
+  var SONGS_KEY = 'i7challenge.songs.v1';      // 曲データの控え
   var VIEW_KEY = 'i7challenge.view.v1';
   var EMPTY = { s: 0, p: 0, c: 0, n: 0 };
+  var SAVE_DELAY = 1200;
+  var RETRY_MS = 30000;
 
+  // =====================================================
+  // 状態
+  // =====================================================
   var songs = [];
-  var progress = readJSON(STORE_KEY, {});
+  var user = readJSON(USER_KEY, null);
+  var progress = user ? readJSON(CACHE_KEY, {}) : readJSON(GUEST_KEY, {});
+  var pending = user ? readJSON(PENDING_KEY, {}) : {};
+  var serverLoaded = false;
+  var saving = false;
+  var saveTimer = null;
+  var retryTimer = null;
   var view = Object.assign({ cat: 'すべて', diff: 'MASTER', rem: 'ステータス' }, readJSON(VIEW_KEY, {}));
   var openId = null;
   var openTab = 'MASTER';
@@ -43,11 +65,44 @@
       return false;
     }
   }
+  function removeKey(key) {
+    try { localStorage.removeItem(key); } catch (e) { /* 何もしない */ }
+  }
   function esc(text) {
     return String(text).replace(/[&<>"']/g, function (ch) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
     });
   }
+  function isEmptyObj(obj) {
+    for (var k in obj) if (Object.prototype.hasOwnProperty.call(obj, k)) return false;
+    return true;
+  }
+
+  // =====================================================
+  // サーバーとの通信
+  // =====================================================
+  function callApi(body, keepalive) {
+    return fetch(GAS_URL, { method: 'POST', body: JSON.stringify(body), keepalive: !!keepalive })
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        if (!data.ok) {
+          var err = new Error(data.error || '通信に失敗しました');
+          err.code = data.code;
+          throw err;
+        }
+        return data;
+      });
+  }
+
+  function setSaveStatus(text) { $('saveStatus').textContent = text; }
+  function setNotice(text) {
+    $('notice').textContent = text || '';
+    $('notice').hidden = !text;
+  }
+
+  // =====================================================
+  // 記録の読み書き
+  // =====================================================
   function diffOf(key) {
     for (var i = 0; i < DIFFS.length; i++) if (DIFFS[i].key === key) return DIFFS[i];
     return DIFFS[DIFFS.length - 1];
@@ -59,14 +114,185 @@
   function update(id, diff, patch) {
     var key = id + '-' + diff;
     var next = Object.assign({}, get(id, diff), patch);
-    if (!next.s && !next.p && !next.c && !next.n) delete progress[key];
-    else progress[key] = next;
-    var ok = writeJSON(STORE_KEY, progress);
-    $('saveStatus').textContent = ok ? '保存済み' : '保存できませんでした';
+    progress[key] = next;
+    if (user) {
+      pending[key] = next;
+      writeJSON(CACHE_KEY, progress);
+      writeJSON(PENDING_KEY, pending);
+      scheduleSave();
+    } else {
+      setSaveStatus(writeJSON(GUEST_KEY, progress) ? 'この端末に保存済み' : '保存できませんでした');
+    }
     render();
     renderSheet();
   }
 
+  function scheduleSave() {
+    clearTimeout(saveTimer);
+    setSaveStatus('保存待ち');
+    saveTimer = setTimeout(saveNow, SAVE_DELAY);
+  }
+
+  // 未保存の変更をまとめて送る。失敗したら端末に残して、あとでやり直す
+  function saveNow() {
+    if (!user || !serverLoaded || saving) return;
+    if (isEmptyObj(pending)) { setSaveStatus('保存済み'); return; }
+    saving = true;
+    var sending = pending;
+    pending = {};
+    writeJSON(PENDING_KEY, pending);
+    setSaveStatus('保存中…');
+    callApi({ action: 'patch', token: user.token, data: sending })
+      .then(function () {
+        saving = false;
+        clearTimeout(retryTimer);
+        setNotice('');
+        if (!isEmptyObj(pending)) saveNow();
+        else setSaveStatus('保存済み');
+      })
+      .catch(function (err) {
+        saving = false;
+        // 送れなかった分を戻す(その間に変わったものは新しいほうを残す)
+        pending = Object.assign({}, sending, pending);
+        writeJSON(PENDING_KEY, pending);
+        if (err.code === 'auth') {
+          becomeGuest('ログインの期限が切れました。もう一度ログインしてください。保存できていない記録は、ログインし直すと送ります。', true);
+          return;
+        }
+        setSaveStatus('未保存');
+        setNotice('サーバーに保存できませんでした。記録はこの端末に残っていて、つながったら自動で保存します。');
+        clearTimeout(retryTimer);
+        retryTimer = setTimeout(saveNow, RETRY_MS);
+      });
+  }
+
+  function loadServerData() {
+    setSaveStatus('読み込み中…');
+    return callApi({ action: 'load', token: user.token })
+      .then(function (data) {
+        var server = data.myData || {};
+        var guest = readJSON(GUEST_KEY, {});
+        // 初めてログインした人は、ログイン前にこの端末で記録した分を引き継ぐ
+        if (isEmptyObj(server) && !isEmptyObj(guest)) {
+          pending = Object.assign({}, guest, pending);
+        }
+        progress = Object.assign({}, server, pending);
+        serverLoaded = true;
+        writeJSON(CACHE_KEY, progress);
+        writeJSON(PENDING_KEY, pending);
+        setNotice('');
+        render();
+        renderSheet();
+        if (!isEmptyObj(pending)) saveNow();
+        else setSaveStatus('保存済み');
+      })
+      .catch(function (err) {
+        if (err.code === 'auth') {
+          becomeGuest('ログインの期限が切れました。もう一度ログインしてください。', true);
+          return;
+        }
+        setSaveStatus('未保存');
+        setNotice('サーバーから記録を読み込めませんでした。前回の記録を表示しています。');
+        clearTimeout(retryTimer);
+        retryTimer = setTimeout(function () { if (user && !serverLoaded) loadServerData(); }, RETRY_MS);
+      });
+  }
+
+  // =====================================================
+  // ログイン
+  // =====================================================
+  function updateAccountUI() {
+    $('userName').textContent = user ? user.name : '';
+    $('userName').hidden = !user;
+    $('logoutBtn').hidden = !user;
+    $('loginOpenBtn').hidden = !!user;
+  }
+
+  function openLogin() {
+    $('loginMessage').textContent = '';
+    $('loginSheet').hidden = false;
+    document.body.classList.add('sheet-open');
+    if (!window.google || !window.google.accounts || !window.google.accounts.id) {
+      $('loginMessage').textContent = 'Googleの読み込み中です。少し待ってから開き直してください。';
+      return;
+    }
+    google.accounts.id.initialize({ client_id: CLIENT_ID, callback: handleCredential });
+    google.accounts.id.renderButton($('googleBtn'), { locale: 'ja', text: 'signin_with', shape: 'rectangular' });
+  }
+  function closeLogin() {
+    $('loginSheet').hidden = true;
+    document.body.classList.remove('sheet-open');
+  }
+
+  function parseJwt(token) {
+    var base64 = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+    var json = decodeURIComponent(atob(base64).split('').map(function (c) {
+      return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+    }).join(''));
+    return JSON.parse(json);
+  }
+
+  function handleCredential(response) {
+    $('loginMessage').textContent = 'ログイン中…';
+    callApi({ action: 'login', idToken: response.credential })
+      .then(function (data) {
+        var payload = parseJwt(response.credential);
+        var nextUser = { id: String(payload.sub), name: payload.name || 'ログイン中', token: data.token };
+        // 期限切れで残っていた未保存の記録は、同じ人がログインし直したときだけ送る
+        var prev = readJSON(USER_KEY + '.last', null);
+        var keep = prev && prev === nextUser.id;
+        user = nextUser;
+        writeJSON(USER_KEY, user);
+        writeJSON(USER_KEY + '.last', user.id);
+        pending = keep ? readJSON(PENDING_KEY, {}) : {};
+        progress = keep ? readJSON(CACHE_KEY, {}) : {};
+        if (!keep) { removeKey(CACHE_KEY); removeKey(PENDING_KEY); }
+        serverLoaded = false;
+        setNotice('');
+        closeLogin();
+        updateAccountUI();
+        render();
+        loadServerData();
+      })
+      .catch(function () {
+        $('loginMessage').textContent = 'ログインできませんでした。時間をおいてもう一度お試しください。';
+      });
+  }
+
+  // ログアウト、または期限切れ。keepPending が true なら未保存の変更は端末に残す
+  function becomeGuest(message, keepPending) {
+    clearTimeout(saveTimer);
+    clearTimeout(retryTimer);
+    user = null;
+    serverLoaded = false;
+    removeKey(USER_KEY);
+    if (!keepPending) {
+      removeKey(CACHE_KEY);
+      removeKey(PENDING_KEY);
+      removeKey(USER_KEY + '.last');
+    }
+    pending = {};
+    progress = readJSON(GUEST_KEY, {});
+    updateAccountUI();
+    setSaveStatus('');
+    setNotice(message || '');
+    render();
+    renderSheet();
+  }
+
+  function logout() {
+    var msg = isEmptyObj(pending)
+      ? 'ログアウトしますか?'
+      : 'まだ保存できていない記録があります。ログアウトすると、その記録は消えます。ログアウトしますか?';
+    if (!confirm(msg)) return;
+    callApi({ action: 'logout', token: user.token }, true).catch(function () { /* 何もしない */ });
+    if (window.google && google.accounts && google.accounts.id) google.accounts.id.disableAutoSelect();
+    becomeGuest('', false);
+  }
+
+  // =====================================================
+  // 表示
+  // =====================================================
   function fillSelect(el, options, value) {
     el.innerHTML = options.map(function (o) {
       return '<option value="' + esc(o) + '"' + (o === value ? ' selected' : '') + '>' + esc(SHORT_LABELS[o] || o) + '</option>';
@@ -111,8 +337,8 @@
       return diffs.some(function (d) { return matchesRem(get(song.id, d)); });
     });
 
-    $('listCount').textContent = rows.length + '曲';
-    $('emptyText').hidden = rows.length > 0;
+    if (songs.length) $('listCount').textContent = rows.length + '曲';
+    $('emptyText').hidden = rows.length > 0 || !songs.length;
     $('songList').innerHTML = rows.map(function (song) {
       return '<li><button type="button" class="song-btn" data-id="' + song.id + '">' +
         '<span class="song-main"><span class="song-title">' + esc(song.title) + '</span>' +
@@ -200,6 +426,41 @@
 
   function saveView() { writeJSON(VIEW_KEY, view); }
 
+  // =====================================================
+  // 曲データ(GASから。つながらないときは前回の控えか同梱のデータ)
+  // =====================================================
+  function setSongs(list) {
+    songs = list;
+    render();
+    renderSheet();
+  }
+
+  function loadSongs() {
+    var cached = readJSON(SONGS_KEY, null);
+    if (cached && cached.length) setSongs(cached);
+    else $('listCount').textContent = '曲を読み込み中…';
+
+    fetch(GAS_URL + '?action=songs')
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        if (!data.ok || !data.songs || !data.songs.length) throw new Error(data.error || 'empty');
+        writeJSON(SONGS_KEY, data.songs);
+        setSongs(data.songs);
+      })
+      .catch(function () {
+        if (songs.length) return;
+        fetch('data/songs.json', { cache: 'no-cache' })
+          .then(function (res) { return res.json(); })
+          .then(setSongs)
+          .catch(function () {
+            $('listCount').textContent = '曲データを読み込めませんでした。時間をおいて開き直してください。';
+          });
+      });
+  }
+
+  // =====================================================
+  // 操作
+  // =====================================================
   function bind() {
     $('catSelect').addEventListener('change', function (e) { view.cat = e.target.value; saveView(); render(); });
     $('diffSelect').addEventListener('change', function (e) { view.diff = e.target.value; saveView(); render(); });
@@ -216,8 +477,14 @@
 
     $('sheetBackdrop').addEventListener('click', closeSheet);
     $('closeBtn').addEventListener('click', closeSheet);
+    $('loginOpenBtn').addEventListener('click', openLogin);
+    $('loginBackdrop').addEventListener('click', closeLogin);
+    $('loginCloseBtn').addEventListener('click', closeLogin);
+    $('logoutBtn').addEventListener('click', logout);
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && openId !== null) closeSheet();
+      if (e.key !== 'Escape') return;
+      if (!$('loginSheet').hidden) closeLogin();
+      else if (openId !== null) closeSheet();
     });
 
     $('scoreBtn').addEventListener('click', function () { var v = get(openId, openTab); update(openId, openTab, { s: v.s ? 0 : 1 }); });
@@ -225,6 +492,15 @@
     $('comboBtn').addEventListener('click', function () { var v = get(openId, openTab); update(openId, openTab, { c: (v.c + 1) % 4 }); });
     $('minusBtn').addEventListener('click', function () { var v = get(openId, openTab); update(openId, openTab, { n: Math.max(0, v.n - 1) }); });
     $('plusBtn').addEventListener('click', function () { var v = get(openId, openTab); update(openId, openTab, { n: v.n + 1 }); });
+
+    // 画面を離れる前に、未保存の変更を送っておく
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState !== 'hidden') return;
+      if (user && serverLoaded && !saving && !isEmptyObj(pending)) {
+        clearTimeout(saveTimer);
+        saveNow();
+      }
+    });
   }
 
   function init() {
@@ -237,13 +513,9 @@
     fillSelect($('diffSelect'), diffOpts, view.diff);
     fillSelect($('remSelect'), REMS, view.rem);
     bind();
-
-    fetch('data/songs.json', { cache: 'no-cache' })
-      .then(function (res) { if (!res.ok) throw new Error(res.status); return res.json(); })
-      .then(function (data) { songs = data; render(); })
-      .catch(function () {
-        $('listCount').textContent = '曲データを読み込めませんでした。時間をおいて開き直してください。';
-      });
+    updateAccountUI();
+    loadSongs();
+    if (user) loadServerData();
   }
 
   init();
