@@ -315,7 +315,9 @@
   }
 
   var LOOP_MIN = 10; // これより曲が少ないときはループしない
-  var listHTML = '', listKey = '', loops = 1, canLoop = false;
+  var COPIES = 4;
+  var lastBtn = null;
+  var listHTML = '', listKey = '', canLoop = false, copyH = 0, rendered = false;
 
   function render() {
     var diffs = view.diff === ALL_DIFF ? DIFFS.map(function (d) { return d.key; }) : [view.diff];
@@ -351,29 +353,40 @@
         '<span class="song-side">' + sideHTML(song) + '</span>' +
         '</button></li>';
     }).join('');
-    // 本家のように一覧を下へループさせる。絞り込みが変わったら1周目に戻す
+    // 本家のように一覧を上下どちらにもループさせる。
+    // 同じ一覧を COPIES 回並べ、いつも2周目あたりが見えるように位置を付け替える
     var key = view.cat + '|' + view.diff + '|' + view.rem;
-    if (key !== listKey) {
-      if (listKey) window.scrollTo(0, 0); // 絞り込みを変えたら一覧の先頭から見せる
-      listKey = key; loops = 1;
-    }
+    var changed = key !== listKey;
+    listKey = key;
     canLoop = rows.length >= LOOP_MIN;
-    if (!canLoop) loops = 1;
+    var keep = window.scrollY;
     var html = '';
-    for (var i = 0; i < loops; i++) html += listHTML;
+    for (var i = 0; i < (canLoop ? COPIES : 1); i++) html += listHTML;
     $('songList').innerHTML = html;
-    extendLoop();
+    measureLoop();
+    if (changed || !rendered) {
+      window.scrollTo(0, canLoop ? copyH : 0); // 1曲目が絞り込みのすぐ下に来る位置
+      rendered = true;
+    } else {
+      window.scrollTo(0, keep);
+    }
   }
 
-  // 下端が近づいたら、一覧をもう1周分つなげる
-  function extendLoop() {
-    if (!canLoop || !listHTML) return;
-    var guard = 0;
-    while (window.innerHeight + window.scrollY > document.documentElement.scrollHeight - 1500 && guard < 3) {
-      $('songList').insertAdjacentHTML('beforeend', listHTML);
-      loops++;
-      guard++;
-    }
+  // 1周分の高さを測る
+  function measureLoop() {
+    copyH = 0;
+    if (!canLoop) return;
+    var items = $('songList').children;
+    var n = items.length / COPIES;
+    copyH = items[n].offsetTop - items[0].offsetTop;
+  }
+
+  // 1周目の前半や3周目に入りかけたら、1周分ずらして見た目を変えずに戻す
+  function keepInLoop() {
+    if (!canLoop || !copyH) return;
+    var y = window.scrollY;
+    if (y < copyH * 0.5) window.scrollTo(0, y + copyH);
+    else if (y > copyH * 1.5) window.scrollTo(0, y - copyH);
   }
 
   function sideHTML(song) {
@@ -457,8 +470,9 @@
     openId = null;
     $('sheet').hidden = true;
     document.body.classList.remove('sheet-open');
-    var btn = document.querySelector('.song-btn[data-id="' + id + '"]');
-    if (btn) btn.focus();
+    // 一覧は同じ曲が何周分も並ぶので、押したボタンそのものに戻す。位置は動かさない
+    var btn = lastBtn && document.body.contains(lastBtn) ? lastBtn : null;
+    if (btn) btn.focus({ preventScroll: true });
   }
 
   function saveView() { writeJSON(VIEW_KEY, view); }
@@ -503,12 +517,12 @@
     $('diffSelect').addEventListener('change', function (e) { view.diff = e.target.value; saveView(); render(); });
     $('remSelect').addEventListener('change', function (e) { view.rem = e.target.value; saveView(); render(); });
 
-    window.addEventListener('scroll', extendLoop, { passive: true });
-    window.addEventListener('resize', extendLoop);
+    window.addEventListener('scroll', keepInLoop, { passive: true });
+    window.addEventListener('resize', function () { measureLoop(); keepInLoop(); });
 
     $('songList').addEventListener('click', function (e) {
       var btn = e.target.closest('.song-btn');
-      if (btn) openSheet(Number(btn.getAttribute('data-id')));
+      if (btn) { lastBtn = btn; openSheet(Number(btn.getAttribute('data-id'))); }
     });
     $('diffTabs').addEventListener('click', function (e) {
       var tab = e.target.closest('.diff-tab');

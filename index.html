@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="sticky-top">
 <header class="site-header">
   <div class="brand">
     <h1>i7challenge tracker</h1>
@@ -27,9 +28,7 @@
 </header>
 <p class="notice" id="notice" hidden></p>
 
-<main>
-  <div class="sticky-top">
-  <section class="progress" aria-label="全達成の数">
+<section class="progress" aria-label="全達成の数">
     <div class="progress-head">
       <p><strong id="doneCount">0</strong> / <span id="totalCount">0</span><span id="totalUnit">曲</span></p>
       <p class="progress-rate" id="doneRate">0%</p>
@@ -42,9 +41,11 @@
     <label><span class="visually-hidden">難易度</span><select id="diffSelect"></select></label>
     <label><span class="visually-hidden">ステータス</span><select id="remSelect"></select></label>
   </section>
-  </div>
 
   <p class="list-count" id="listCount"></p>
+</div>
+
+<main>
   <ul class="song-list" id="songList"></ul>
   <p class="empty" id="emptyText" hidden>条件に合う曲はありません</p>
 </main>

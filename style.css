@@ -36,7 +36,7 @@ button { border: 0; cursor: pointer; }
 .login-message { min-height: 1em; color: #7a3f00 !important; }
 .google-btn { display: flex; justify-content: center; min-height: 44px; }
 
-.sticky-top { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid #e6e8ee; }
+.sticky-top { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid #e6e8ee; }
 .progress { padding: 14px 16px 10px; background: #f5f6f8; }
 .progress-head { display: flex; justify-content: space-between; align-items: baseline; }
 .progress-head p { margin: 0; font-size: 13px; color: #4b5260; }
@@ -168,3 +168,7 @@ button { border: 0; cursor: pointer; }
 .count-input input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 
 body.sheet-open { overflow: hidden; }
+
+/* 上部固定エリアの中身も、一覧と同じ幅にそろえる */
+.sticky-top > .progress, .sticky-top > .filters, .sticky-top > .list-count, .sticky-top > .notice { max-width: 640px; margin-left: auto; margin-right: auto; }
+.sticky-top > .list-count { padding-bottom: 6px; }
