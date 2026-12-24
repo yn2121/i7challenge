@@ -353,7 +353,10 @@
     }).join('');
     // 本家のように一覧を下へループさせる。絞り込みが変わったら1周目に戻す
     var key = view.cat + '|' + view.diff + '|' + view.rem;
-    if (key !== listKey) { listKey = key; loops = 1; }
+    if (key !== listKey) {
+      if (listKey) window.scrollTo(0, 0); // 絞り込みを変えたら一覧の先頭から見せる
+      listKey = key; loops = 1;
+    }
     canLoop = rows.length >= LOOP_MIN;
     if (!canLoop) loops = 1;
     var html = '';
