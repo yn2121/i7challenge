@@ -158,6 +158,7 @@
         pending = Object.assign({}, sending, pending);
         writeJSON(PENDING_KEY, pending);
         if (err.code === 'auth') {
+          if (adoptStoredLogin()) { saveNow(); return; }
           becomeGuest('ログインの期限が切れました。もう一度ログインしてください。保存できていない記録は、ログインし直すと送ります。', true);
           return;
         }
@@ -190,6 +191,7 @@
       })
       .catch(function (err) {
         if (err.code === 'auth') {
+          if (adoptStoredLogin()) { loadServerData(); return; }
           becomeGuest('ログインの期限が切れました。もう一度ログインしてください。', true);
           return;
         }
@@ -263,13 +265,28 @@
       });
   }
 
+
+  // 期限切れと言われても、別のタブでログインし直した合鍵が端末にあれば、それに切り替えて続ける
+  function adoptStoredLogin() {
+    var stored = readJSON(USER_KEY, null);
+    if (stored && stored.token && (!user || stored.token !== user.token)) {
+      user = stored;
+      updateAccountUI();
+      return true;
+    }
+    return false;
+  }
+
   // ログアウト、または期限切れ。keepPending が true なら未保存の変更は端末に残す
   function becomeGuest(message, keepPending) {
     clearTimeout(saveTimer);
     clearTimeout(retryTimer);
+    var failed = user;
     user = null;
     serverLoaded = false;
-    removeKey(USER_KEY);
+    // 別のタブで新しくログインした分まで消さないよう、自分の合鍵のときだけ消す
+    var stored = readJSON(USER_KEY, null);
+    if (!stored || !failed || stored.token === failed.token) removeKey(USER_KEY);
     if (!keepPending) {
       removeKey(CACHE_KEY);
       removeKey(PENDING_KEY);
@@ -564,8 +581,30 @@
     });
 
     // 画面を離れる前に、未保存の変更を送っておく
+    // 別のタブでログイン・ログアウトしたら、このタブもそろえる
+    window.addEventListener('storage', function (e) {
+      if (e.key !== USER_KEY) return;
+      var stored = readJSON(USER_KEY, null);
+      if (stored && (!user || stored.token !== user.token)) {
+        user = stored;
+        serverLoaded = false;
+        setNotice('');
+        updateAccountUI();
+        loadServerData();
+      } else if (!stored && user) {
+        becomeGuest('', true);
+      }
+    });
+
     document.addEventListener('visibilitychange', function () {
-      if (document.visibilityState !== 'hidden') return;
+      if (document.visibilityState !== 'hidden') {
+        // 戻ってきたとき、ほかのタブでログインし直していたらそれに合わせる
+        var stored = readJSON(USER_KEY, null);
+        if (stored && (!user || stored.token !== user.token)) {
+          user = stored; serverLoaded = false; setNotice(''); updateAccountUI(); loadServerData();
+        }
+        return;
+      }
       if (user && serverLoaded && !saving && !isEmptyObj(pending)) {
         clearTimeout(saveTimer);
         saveNow();
