@@ -43,7 +43,9 @@
   var saving = false;
   var saveTimer = null;
   var retryTimer = null;
-  var view = Object.assign({ cat: 'すべて', diff: 'MASTER', rem: 'ステータス' }, readJSON(VIEW_KEY, {}));
+  // 開くたびに「すべて・全難易度・ステータス(全部)」から始める
+  var view = { cat: 'すべて', diff: ALL_DIFF, rem: 'ステータス' };
+  try { localStorage.removeItem(VIEW_KEY); } catch (e) {}
   var openId = null;
   var openTab = 'MASTER';
 
@@ -475,7 +477,7 @@
     if (btn) btn.focus({ preventScroll: true });
   }
 
-  function saveView() { writeJSON(VIEW_KEY, view); }
+  function saveView() {}
 
   // =====================================================
   // 曲データ(GASから。つながらないときは前回の控えか同梱のデータ)
