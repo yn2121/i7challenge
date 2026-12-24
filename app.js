@@ -314,6 +314,9 @@
     }
   }
 
+  var LOOP_MIN = 10; // これより曲が少ないときはループしない
+  var listHTML = '', listKey = '', loops = 1, canLoop = false;
+
   function render() {
     var diffs = view.diff === ALL_DIFF ? DIFFS.map(function (d) { return d.key; }) : [view.diff];
 
@@ -341,13 +344,33 @@
 
     if (songs.length) $('listCount').textContent = rows.length + '曲';
     $('emptyText').hidden = rows.length > 0 || !songs.length;
-    $('songList').innerHTML = rows.map(function (song) {
+    listHTML = rows.map(function (song) {
       return '<li><button type="button" class="song-btn" data-id="' + song.id + '">' +
         '<span class="song-main"><span class="song-title">' + esc(song.title) + '</span>' +
         '<span class="song-unit">' + esc(song.unit) + '</span></span>' +
         '<span class="song-side">' + sideHTML(song) + '</span>' +
         '</button></li>';
     }).join('');
+    // 本家のように一覧を下へループさせる。絞り込みが変わったら1周目に戻す
+    var key = view.cat + '|' + view.diff + '|' + view.rem;
+    if (key !== listKey) { listKey = key; loops = 1; }
+    canLoop = rows.length >= LOOP_MIN;
+    if (!canLoop) loops = 1;
+    var html = '';
+    for (var i = 0; i < loops; i++) html += listHTML;
+    $('songList').innerHTML = html;
+    extendLoop();
+  }
+
+  // 下端が近づいたら、一覧をもう1周分つなげる
+  function extendLoop() {
+    if (!canLoop || !listHTML) return;
+    var guard = 0;
+    while (window.innerHeight + window.scrollY > document.documentElement.scrollHeight - 1500 && guard < 3) {
+      $('songList').insertAdjacentHTML('beforeend', listHTML);
+      loops++;
+      guard++;
+    }
   }
 
   function sideHTML(song) {
@@ -476,6 +499,9 @@
     $('catSelect').addEventListener('change', function (e) { view.cat = e.target.value; saveView(); render(); });
     $('diffSelect').addEventListener('change', function (e) { view.diff = e.target.value; saveView(); render(); });
     $('remSelect').addEventListener('change', function (e) { view.rem = e.target.value; saveView(); render(); });
+
+    window.addEventListener('scroll', extendLoop, { passive: true });
+    window.addEventListener('resize', extendLoop);
 
     $('songList').addEventListener('click', function (e) {
       var btn = e.target.closest('.song-btn');
