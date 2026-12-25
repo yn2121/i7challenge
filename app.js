@@ -8,11 +8,11 @@
   var CLIENT_ID = '464379591833-6pq6rdoid80rp1ftnepc9mm5b3vrku0i.apps.googleusercontent.com';
 
   var DIFFS = [
-    { key: 'EASY', bg: '#3f7d1c', tint: '#dcefcf', mid: '#a5cf86' },
-    { key: 'NORMAL', bg: '#0f7d72', tint: '#cdeeea', mid: '#86cfc6' },
-    { key: 'HARD', bg: '#2459b3', tint: '#d6e3f8', mid: '#9fbbeb' },
-    { key: 'EXPERT', bg: '#c2416b', tint: '#f9d9e3', mid: '#ec9db6' },
-    { key: 'MASTER', bg: '#7a3fb0', tint: '#e9dcf6', mid: '#c4a3e6' }
+    { key: 'EASY', bg: '#7dbb5d', tint: '#eaf6e4', mid: '#7dbb5d' },
+    { key: 'NORMAL', bg: '#5dbbaf', tint: '#e4f6f4', mid: '#5dbbaf' },
+    { key: 'HARD', bg: '#5d80bb', tint: '#e4ebf6', mid: '#5d80bb' },
+    { key: 'EXPERT', bg: '#bb5d7d', tint: '#f6e4ea', mid: '#bb5d7d' },
+    { key: 'MASTER', bg: '#945dbb', tint: '#efe4f6', mid: '#945dbb' }
   ];
   var KINDS = ['レインボーシティ編', '1部', '2部', '3部', '4部', '5部', '6部', '特別曲', 'ソロ曲'];
   var UNITS = ['IDOLiSH7', 'TRIGGER', 'Re:vale', 'ŹOOĻ', 'MEZZO"', 'その他'];
@@ -467,7 +467,7 @@
 
     var v = get(song.id, openTab);
     var score = $('scoreBtn');
-    score.textContent = v.s ? '済' : '未';
+    score.textContent = v.s ? 'クリア' : '未';
     score.className = v.s ? 'is-on' : '';
     score.setAttribute('aria-label', 'スコア ' + score.textContent);
 
@@ -477,7 +477,7 @@
     combo.setAttribute('aria-label', 'コンボ ' + combo.textContent);
 
     var play = $('playBtn');
-    play.textContent = v.p ? '済' : '未';
+    play.textContent = v.p ? 'クリア' : '未';
     play.className = v.p ? 'is-on' : '';
     play.setAttribute('aria-label', '回数 ' + play.textContent);
 

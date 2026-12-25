@@ -197,15 +197,15 @@ a.logo { text-decoration: none; }
 .col { border-radius: 8px; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
 .col > span { font-size: 12px; font-weight: 700; text-align: center; }
 .col button { height: 56px; border-radius: 6px; font-size: 16px; font-weight: 700; background: #ffffff; color: var(--text-muted); }
-.col-score { background: #f1ebfc; } .col-score > span { color: #4c2a8a; }
-.col-combo { background: #e2f3f6; } .col-combo > span { color: #075e6e; }
-.col-play { background: #fdeedd; } .col-play > span { color: #7a3f00; }
+.col-score { background: #f0ebfa; } .col-score > span { color: #583f83; }
+.col-combo { background: #e4f4f6; } .col-combo > span { color: #2a666f; }
+.col-play { background: #fbf0e4; } .col-play > span { color: #7a5229; }
 .col-combo button { font-size: 14px; }
-.col-score button.is-on { background: #6a3fbf; color: #ffffff; }
-.col-play button.is-on { background: #a35400; color: #ffffff; }
-.col-combo button.c1 { background: #bfe3ea; color: #064b58; }
-.col-combo button.c2 { background: #0b6f82; color: #ffffff; }
-.col-combo button.c3 { background: #f5b400; color: #2b2000; }
+.col-score button.is-on { background: #805dbb; color: #ffffff; }
+.col-play button.is-on { background: #c88041; color: #ffffff; }
+.col-combo button.c1 { background: #c4e4e9; color: #245860; }
+.col-combo button.c2 { background: #3f99a6; color: #ffffff; }
+.col-combo button.c3 { background: #f2bd2f; color: #3a2c00; }
 
 .count-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--bg); border-radius: 8px; padding: 8px 8px 8px 14px; }
 .count-row > span { font-size: 13px; color: var(--text); }
