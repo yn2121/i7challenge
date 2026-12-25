@@ -338,6 +338,7 @@
     }
   }
 
+  var CHECK_SVG = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3.8 7.2l2.2 2.2 4.2-4.6" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var LOOP_MIN = 10; // これより曲が少ないときはループしない
   var COPIES = 4;
   var lastBtn = null;
@@ -425,17 +426,16 @@
       if (isPlayed(v)) return '<span class="status is-playing">プレイ中</span>';
       return ''; // 未プレイは何も出さない(ほとんどの行が未プレイなので)
     }
-    var count = 0;
     var labels = [];
     var dots = DIFFS.map(function (d) {
       var v = get(song.id, d.key);
       var st = isDone(v) ? 2 : isPlayed(v) ? 1 : 0;
-      if (st === 2) count++;
       labels.push(d.key + ['未プレイ', 'プレイ中', '全達成'][st]);
-      return '<span class="dot" style="background:' + ['#e1e4ea', d.mid, d.bg][st] + '"></span>';
+      // 全達成は濃い色にチェック、プレイ中は薄い色、未プレイは灰色
+      if (st === 2) return '<span class="dot is-done" style="background:' + d.bg + '">' + CHECK_SVG + '</span>';
+      return '<span class="dot" style="background:' + ['#e1e4ea', d.mid][st] + '"></span>';
     }).join('');
-    return (count ? '<span class="dots-text">' + count + '/5</span>' : '') +
-      '<span class="song-side" role="img" aria-label="' + esc(labels.join('、')) + '">' + dots + '</span>';
+    return '<span class="song-side" role="img" aria-label="' + esc(labels.join('、')) + '">' + dots + '</span>';
   }
 
   function songById(id) {

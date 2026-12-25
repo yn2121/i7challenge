@@ -121,7 +121,8 @@ main, .site-footer { max-width: 640px; margin: 0 auto; }
 .status.is-playing { color: var(--text); }
 .status.is-done { color: #ffffff; }
 .dots-text { font-size: 11px; color: var(--text-muted); margin-right: 4px; }
-.dot { width: 10px; height: 10px; border-radius: 5px; background: var(--surface2); }
+.dot { width: 14px; height: 14px; border-radius: 7px; flex-shrink: 0; background: var(--surface2); }
+.dot svg { display: block; width: 14px; height: 14px; }
 .empty { text-align: center; font-size: 13px; color: var(--text-muted); margin: 24px 0; }
 
 .site-footer { padding: 16px 16px 32px; }
