@@ -546,6 +546,15 @@
     $('remSelect').addEventListener('change', function (e) { view.rem = e.target.value; saveView(); render(); });
 
     window.addEventListener('scroll', keepInLoop, { passive: true });
+    // フォントが届くと行の高さが少し変わるので、測り直して1曲目の位置に合わせ直す
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        var before = copyH;
+        var atStart = Math.abs(window.scrollY - before) < 4;
+        measureLoop();
+        if (atStart && canLoop) window.scrollTo(0, copyH);
+      });
+    }
     window.addEventListener('resize', function () { measureLoop(); keepInLoop(); });
 
     $('songList').addEventListener('click', function (e) {
