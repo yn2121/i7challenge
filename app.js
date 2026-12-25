@@ -472,9 +472,10 @@
     score.setAttribute('aria-label', 'スコア ' + score.textContent);
 
     var combo = $('comboBtn');
-    combo.textContent = COMBO[v.c];
+    // コンボはクリア以上なら常に「クリア」。フルコン・パフェコンは下に小さく添える
+    combo.innerHTML = v.c ? 'クリア' + (v.c >= 2 ? '<small>★ ' + COMBO[v.c] + '</small>' : '') : '未';
     combo.className = v.c ? 'c' + v.c : '';
-    combo.setAttribute('aria-label', 'コンボ ' + combo.textContent);
+    combo.setAttribute('aria-label', 'コンボ ' + COMBO[v.c]);
 
     var play = $('playBtn');
     play.textContent = v.p ? 'クリア' : '未';

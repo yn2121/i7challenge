@@ -200,10 +200,11 @@ a.logo { text-decoration: none; }
 .col-score { background: #f0ebfa; } .col-score > span { color: #583f83; }
 .col-combo { background: #e4f4f6; } .col-combo > span { color: #2a666f; }
 .col-play { background: #fbf0e4; } .col-play > span { color: #7a5229; }
-.col-combo button { font-size: 14px; }
+.col-combo button { line-height: 1.15; }
+.col-combo button small { display: block; margin-top: 3px; font-size: 11px; font-weight: 700; }
 .col-score button.is-on { background: #805dbb; color: #ffffff; }
 .col-play button.is-on { background: #c88041; color: #ffffff; }
-.col-combo button.c1 { background: #c4e4e9; color: #245860; }
+.col-combo button.c1 { background: #3f99a6; color: #ffffff; }
 .col-combo button.c2 { background: #3f99a6; color: #ffffff; }
 .col-combo button.c3 { background: #f2bd2f; color: #3a2c00; }
 
