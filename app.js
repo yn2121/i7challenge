@@ -369,7 +369,10 @@
       return diffs.some(function (d) { return matchesRem(get(song.id, d)); });
     });
 
-    if (songs.length) $('listCount').textContent = rows.length + '曲';
+    // 曲数は絞り込んだときだけ出す。場所は空けたままにして、一覧がずれないようにする
+    var filtered = view.cat !== 'すべて' || view.rem !== 'ステータス';
+    $('listCount').textContent = filtered ? '絞り込み結果 ' + rows.length + '曲' : '';
+    $('listCount').style.visibility = filtered ? '' : 'hidden';
     $('emptyText').hidden = rows.length > 0 || !songs.length;
     listHTML = rows.map(function (song) {
       return '<li><button type="button" class="song-btn" data-id="' + song.id + '">' +
