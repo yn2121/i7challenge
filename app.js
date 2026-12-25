@@ -123,7 +123,7 @@
       writeJSON(PENDING_KEY, pending);
       scheduleSave();
     } else {
-      setSaveStatus(writeJSON(GUEST_KEY, progress) ? 'この端末に保存済み' : '保存できませんでした');
+      setSaveStatus(writeJSON(GUEST_KEY, progress) ? '保存済み' : '未保存');
     }
     render();
     renderSheet();
@@ -344,6 +344,7 @@
   var listHTML = '', listKey = '', canLoop = false, copyH = 0, rendered = false;
 
   function render() {
+    if (!songs.length) return; // 曲がそろうまでは「–」のまま
     var diffs = view.diff === ALL_DIFF ? DIFFS.map(function (d) { return d.key; }) : [view.diff];
 
     var total = songs.length * diffs.length;
@@ -419,7 +420,7 @@
       var v = get(song.id, d.key);
       if (isDone(v)) return '<span class="status is-done" style="background:' + d.bg + '">全達成</span>';
       if (isPlayed(v)) return '<span class="status is-playing">プレイ中</span>';
-      return '<span class="status">未プレイ</span>';
+      return ''; // 未プレイは何も出さない(ほとんどの行が未プレイなので)
     }
     var count = 0;
     var labels = [];
@@ -430,7 +431,7 @@
       labels.push(d.key + ['未プレイ', 'プレイ中', '全達成'][st]);
       return '<span class="dot" style="background:' + ['#e1e4ea', d.mid, d.bg][st] + '"></span>';
     }).join('');
-    return '<span class="dots-text">全達成 ' + count + '/5</span>' +
+    return (count ? '<span class="dots-text">' + count + '/5</span>' : '') +
       '<span class="song-side" role="img" aria-label="' + esc(labels.join('、')) + '">' + dots + '</span>';
   }
 
