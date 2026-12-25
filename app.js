@@ -205,6 +205,11 @@
   // =====================================================
   // ログイン
   // =====================================================
+  function closeMenu() {
+    $('headMenu').classList.remove('open');
+    $('menuBtn').setAttribute('aria-expanded', 'false');
+  }
+
   function updateAccountUI() {
     $('userName').textContent = user ? user.name : '';
     $('userName').hidden = !user;
@@ -353,7 +358,7 @@
     $('doneRate').textContent = rate + '%';
     var bar = $('doneBar');
     bar.style.width = (total ? (done / total) * 100 : 0) + '%';
-    bar.style.background = view.diff === ALL_DIFF ? '#2563eb' : diffOf(view.diff).bg;
+    bar.style.background = view.diff === ALL_DIFF ? 'var(--accent)' : diffOf(view.diff).bg;
 
     var rows = songs.filter(function (song) {
       if (view.cat !== 'すべて') {
@@ -553,7 +558,18 @@
     $('loginOpenBtn').addEventListener('click', openLogin);
     $('loginBackdrop').addEventListener('click', closeLogin);
     $('loginCloseBtn').addEventListener('click', closeLogin);
-    $('logoutBtn').addEventListener('click', logout);
+    $('logoutBtn').addEventListener('click', function () { closeMenu(); logout(); });
+
+    // スマホでは、使い方などを「…」メニューにまとめる(i7cardと同じ)
+    $('menuBtn').addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = !$('headMenu').classList.contains('open');
+      $('headMenu').classList.toggle('open', open);
+      $('menuBtn').setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('#headMenu')) closeMenu();
+    });
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
       if (document.activeElement === $('countInput')) { $('countInput').blur(); return; }

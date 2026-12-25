@@ -7,23 +7,28 @@
 <meta name="description" content="アイドリッシュセブンのライブチャレンジの進み具合を記録する非公式ファンツールです。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700&family=Rajdhani:wght@600;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="sticky-top">
 <header class="site-header">
   <div class="brand">
-    <h1>i7challenge tracker</h1>
-    <p>非公式ファンツール</p>
+    <h1 class="logo">i7challenge tracker</h1>
+    <p class="unofficial">非公式ファンツール</p>
   </div>
   <div class="account">
-    <a class="head-link" href="howto.html" target="_blank">使い方</a>
-    <a class="head-link" href="about.html" target="_blank">このサイトについて</a>
     <p class="save-status" id="saveStatus" aria-live="polite"></p>
     <span class="user-name" id="userName" hidden></span>
-    <button type="button" class="account-btn" id="loginOpenBtn">ログイン</button>
-    <button type="button" class="account-btn" id="logoutBtn" hidden>ログアウト</button>
+    <button type="button" class="account-btn login-btn" id="loginOpenBtn">ログイン</button>
+    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="headMenu" aria-label="メニュー">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg>
+    </button>
+    <nav class="head-menu" id="headMenu">
+      <a class="head-link" href="howto.html" target="_blank">使い方</a>
+      <a class="head-link" href="about.html" target="_blank">このサイトについて</a>
+      <button type="button" class="head-link" id="logoutBtn" hidden>ログアウト</button>
+    </nav>
   </div>
 </header>
 <p class="notice" id="notice" hidden></p>
