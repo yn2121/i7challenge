@@ -14,80 +14,114 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700&family=Rajdhani:wght@600;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="sub-page">
 <header class="site-header">
-  <div class="brand">
-    <h1 class="logo">i7challenge tracker</h1>
-    <p class="unofficial">非公式ファンツール</p>
-  </div>
+  <div class="brand"><a href="index.html" class="logo">i7challenge tracker</a><span class="unofficial">非公式ファンツール</span></div>
+  <a href="index.html" class="back-btn">←&nbsp;<span class="long">曲一覧に</span>戻る</a>
 </header>
 
 <main class="page">
-  <a class="back-link" href="index.html">← 曲一覧に戻る</a>
-  <h2>使い方</h2>
+  <h1 class="page-title">使い方</h1>
 
-  <section>
-    <h3>できること</h3>
-    <p>アイドリッシュセブンのライブチャレンジの進み具合を記録できる、非公式のツールです。</p>
-    <p>曲と難易度ごとに、スコア・コンボ・回数のチャレンジを達成したかどうかと、プレイ回数を記録できます。</p>
-  </section>
+  <div class="section">
+    <h2 class="section-title">できること</h2>
+    <div class="section-body">
+      <p>アイドリッシュセブンのライブチャレンジの進み具合を記録できる非公式ツールです。</p>
+      <p>曲と難易度ごとに、スコア・コンボ・回数のチャレンジを達成したかどうかと、プレイ回数を記録できます。</p>
+      <div class="note">ログインしなくても記録できます。ほかの端末でも同じ記録を見たいときは、Googleでログインしてください。</div>
+    </div>
+  </div>
 
-  <section>
-    <h3>ログインしないときと、ログインしたとき</h3>
-    <table>
-      <tr><th>ログインしない</th><td>記録はその端末のブラウザの中だけに保存されます。ほかの端末では見られません。ブラウザのデータを消すと、記録も消えます。</td></tr>
-      <tr><th>Googleでログイン</th><td>記録はサーバーに保存され、どの端末からでも同じ記録を見られます。</td></tr>
-    </table>
-    <p class="note">ログインしないで記録してから初めてログインすると、その端末の記録をそのまま引き継ぎます。</p>
-  </section>
+  <div class="section">
+    <h2 class="section-title">ゲストモードとログインの違い</h2>
+    <div class="section-body">
+      <div class="mode-grid">
+        <div class="mode-card">
+          <div class="mode-card-title">ゲストモード</div>
+          <ul>
+            <li>ログイン不要</li>
+            <li>記録はこの端末のブラウザにだけ保存</li>
+            <li>ほかの端末では見られない</li>
+            <li>ブラウザのデータを消すと記録も消える</li>
+          </ul>
+        </div>
+        <div class="mode-card">
+          <div class="mode-card-title">Googleログイン</div>
+          <ul>
+            <li>記録の自動保存</li>
+            <li>どの端末からでも同じ記録を見られる</li>
+            <li>ゲストモードの記録を引き継げる</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note">ゲストモードで記録してから初めてログインすると、その端末の記録をそのまま引き継ぎます。</div>
+    </div>
+  </div>
 
-  <section>
-    <h3>基本的な使い方</h3>
-    <ol>
-      <li>一覧から曲をタップすると、ライブチャレンジの画面が開きます。</li>
-      <li>上の難易度(EASY〜MASTER)を選びます。</li>
-      <li>スコア・コンボ・回数のボタンをタップして、達成した状態にします。変更は自動で保存されます。</li>
-      <li>プレイ回数は「−」「+」で記録できます。記録しなくても使えます。</li>
-    </ol>
-  </section>
+  <div class="section">
+    <h2 class="section-title">基本的な使い方</h2>
+    <div class="section-body">
+      <div class="step-list">
+        <div class="step"><span class="step-num">1</span><span>一覧から曲をタップすると、記録パネルが開きます。</span></div>
+        <div class="step"><span class="step-num">2</span><span>上の難易度(EASY〜MASTER)を選びます。</span></div>
+        <div class="step"><span class="step-num">3</span><span>スコア・コンボ・回数のボタンをタップして、達成した状態にします。変更は<strong>自動で保存</strong>されます。</span></div>
+        <div class="step"><span class="step-num">4</span><span>プレイ回数は「−」「+」か、数字を直接入力して記録できます。記録しなくても使えます。</span></div>
+      </div>
+    </div>
+  </div>
 
-  <section>
-    <h3>記録できること</h3>
-    <table>
-      <tr><th>スコア</th><td>未 / 済</td></tr>
-      <tr><th>コンボ</th><td>未 → クリア → フルコン → パフェコン の順に切り替わります。「クリア」はコンボのチャレンジを達成した状態です。フルコン・パフェコンは、チャレンジとは別に自分の記録として残せます。</td></tr>
-      <tr><th>回数</th><td>未 / 済</td></tr>
-      <tr><th>プレイ回数</th><td>好きな数を記録できます。1回以上にすると「プレイ中」として扱います。</td></tr>
-    </table>
-    <p class="note">スコアが「済」、回数が「済」、コンボが「クリア」以上になると、その難易度は「全達成」になります。</p>
-  </section>
+  <div class="section">
+    <h2 class="section-title">記録できること</h2>
+    <div class="section-body">
+      <div class="status-list">
+        <div class="status-item"><span class="status-badge" style="background:#f1ebfc;color:#4c2a8a;">スコア</span><span class="status-desc">未 / 済</span></div>
+        <div class="status-item"><span class="status-badge" style="background:#e2f3f6;color:#075e6e;">コンボ</span><span class="status-desc">未 → クリア → フルコン → パフェコン の順に切り替わります。「クリア」はコンボのチャレンジを達成した状態です。フルコン・パフェコンは自分の記録として残せます。</span></div>
+        <div class="status-item"><span class="status-badge" style="background:#fdeedd;color:#7a3f00;">回数</span><span class="status-desc">未 / 済</span></div>
+        <div class="status-item"><span class="status-badge" style="background:var(--surface2);color:var(--accent);">プレイ回数</span><span class="status-desc">好きな数を記録できます。1回以上にすると「プレイ中」として扱います。</span></div>
+      </div>
+      <div class="note">スコアが「済」、回数が「済」、コンボが「クリア」以上になると、その難易度は「全達成」になります。</div>
+    </div>
+  </div>
 
-  <section>
-    <h3>一覧の見方</h3>
-    <h4>難易度を1つ選んでいるとき</h4>
-    <ul>
-      <li>全達成:その難易度のチャレンジをすべて達成</li>
-      <li>プレイ中:どれか1つでも記録がある</li>
-      <li>未プレイ:まだ何も記録していない</li>
-    </ul>
-    <h4>全難易度を選んでいるとき</h4>
-    <p>EASY〜MASTERの5つの点と「全達成 ○/5」で表示します。濃い色が全達成、薄い色がプレイ中、灰色が未プレイです。</p>
-  </section>
+  <div class="section">
+    <h2 class="section-title">一覧の見方</h2>
+    <div class="section-body">
+      <div class="mode-grid">
+        <div class="mode-card">
+          <div class="mode-card-title">難易度を1つ選んでいるとき</div>
+          <ul>
+            <li>全達成:チャレンジをすべて達成</li>
+            <li>プレイ中:どれか1つでも記録がある</li>
+            <li>未プレイ:まだ何も記録していない</li>
+          </ul>
+        </div>
+        <div class="mode-card">
+          <div class="mode-card-title">全難易度を選んでいるとき</div>
+          <ul>
+            <li>EASY〜MASTERの5つの点と「全達成 ○/5」で表示</li>
+            <li>濃い色:全達成</li>
+            <li>薄い色:プレイ中</li>
+            <li>灰色:未プレイ</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note">一覧は上下どちらにもつながっています。最後の曲の次は最初の曲に戻ります。</div>
+    </div>
+  </div>
 
-  <section>
-    <h3>絞り込み</h3>
-    <table>
-      <tr><th>曲の種類</th><td>レインボーシティ編・第1部〜第6部・特別曲・ソロ曲と、ユニットで絞り込めます。ゲームの絞り込みと同じく、ソロ曲はユニットでは出てきません。</td></tr>
-      <tr><th>難易度</th><td>全難易度、またはEASY〜MASTERから選びます。</td></tr>
-      <tr><th>ステータス</th><td>未達成あり・スコア未達成・コンボ未達成・回数未達成・フルコン未達成・パフェコン未達成・未プレイで絞り込めます。</td></tr>
-    </table>
-    <p class="note">選んだ絞り込みは、次に開いたときも残ります。</p>
-  </section>
+  <div class="section">
+    <h2 class="section-title">絞り込み</h2>
+    <div class="section-body">
+      <div class="status-list">
+        <div class="status-item"><span class="status-badge plain">曲の種類</span><span class="status-desc">レインボーシティ編・第1部〜第6部・特別曲・ソロ曲と、ユニットで絞り込めます。ゲームと同じく、ソロ曲はユニットでは出てきません。</span></div>
+        <div class="status-item"><span class="status-badge plain">難易度</span><span class="status-desc">全難易度、またはEASY〜MASTERから選びます。</span></div>
+        <div class="status-item"><span class="status-badge plain">ステータス</span><span class="status-desc">未達成あり・スコア未達成・コンボ未達成・回数未達成・フルコン未達成・パフェコン未達成・未プレイで絞り込めます。</span></div>
+      </div>
+      <div class="note">開くたびに「すべて・全難易度・ステータス(全部)」から始まります。</div>
+    </div>
+  </div>
 </main>
 
-<footer class="site-footer">
-  <p>このツールは個人が作った非公式のものです。公式とは関係ありません。</p>
-  <p><a href="index.html">曲一覧</a> ・ <a href="about.html">このサイトについて</a></p>
-</footer>
+<footer class="page-footer">i7challenge tracker(非公式) / © 2026 sy_yss2</footer>
 </body>
 </html>
