@@ -37,16 +37,17 @@ main, .site-footer { max-width: 640px; margin: 0 auto; }
 .logo { margin: 0; line-height: 1; white-space: nowrap; font-family: "Rajdhani", sans-serif; font-size: 1.3rem; font-weight: 700; color: var(--accent); letter-spacing: .02em; }
 .unofficial { margin: 2px 0 0; font-size: .72rem; line-height: 1.2; letter-spacing: .04em; font-weight: 500; color: var(--text-muted); white-space: nowrap; }
 .brand h1 { margin: 0; }
-.account { margin-left: auto; display: flex; align-items: center; gap: 6px; justify-content: flex-end; }
+.brand { flex-shrink: 0; }
+.account { min-width: 0; margin-left: auto; display: flex; align-items: center; gap: 6px; justify-content: flex-end; }
 /* 文字の長さが変わっても横のボタンが動かないよう、幅を決めておく */
 .save-status { margin: 0; width: 6.2em; flex-shrink: 0; text-align: right; font-size: .72rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.user-name { font-size: .72rem; font-weight: 500; color: var(--accent); background: var(--surface2); border-radius: 20px; padding: 3px 10px; max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.user-name { font-size: .72rem; font-weight: 500; color: var(--accent); background: var(--surface2); border-radius: 20px; padding: 3px 10px; min-width: 0; max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .head-menu { display: flex; align-items: center; gap: 2px; }
 .head-link { font-size: .78rem; color: var(--accent); background: none; text-decoration: none; padding: 6px 8px; border-radius: 7px; white-space: nowrap; }
 .head-link:hover { background: var(--surface2); }
 .account-btn { height: 32px; padding: 0 12px; border-radius: 7px; background: var(--accent); color: #fff; font-size: .8rem; font-weight: 700; white-space: nowrap; }
 .account-btn[hidden], .head-link[hidden] { display: none; }
-.menu-btn { display: none; width: 40px; height: 40px; border-radius: 8px; background: none; color: var(--accent); align-items: center; justify-content: center; }
+.menu-btn { display: none; flex-shrink: 0; width: 40px; height: 40px; border-radius: 8px; background: none; color: var(--accent); align-items: center; justify-content: center; }
 .menu-btn[aria-expanded="true"] { background: var(--surface2); }
 @media (max-width: 600px) {
   .site-header { padding: 6px 6px 6px 16px; }
