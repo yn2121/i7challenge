@@ -85,6 +85,16 @@
     </div>
   </div>
 
+  <div class="section" id="delete">
+    <h2 class="section-title">データの削除</h2>
+    <div class="section-body">
+      <p>ライブチャレンジの記録とプレイ回数を削除できます。バックアップに残っている分も一緒に消えます。</p>
+      <p id="deleteGuest">削除するには、<a href="index.html">曲一覧</a>でログインしてから、このページを開いてください。</p>
+      <button type="button" class="delete-btn" id="deleteOpenBtn" hidden>データを削除</button>
+      <p id="deleteDone" role="status" hidden>データを削除しました。</p>
+    </div>
+  </div>
+
   <div class="section" id="contact">
     <h2 class="section-title">お問い合わせ</h2>
     <div class="section-body">
@@ -98,5 +108,23 @@
 </main>
 
 <footer class="page-footer">i7challenge tracker(非公式) / © 2026 sy_yss2</footer>
+
+<div class="modal" id="deleteModal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="deleteTitle">
+    <h2 id="deleteTitle">データを削除しますか？</h2>
+    <p><span id="deleteCount"></span>記録を削除し、ログアウトします。</p>
+    <p id="deleteGuestToo" hidden>この端末にあるゲストモードの記録も消えます。</p>
+    <p>削除したデータは元に戻せません。</p>
+    <!-- 「削除」が訳されると入力する言葉が分からなくなるので、翻訳させない -->
+    <label>確認のため「<span translate="no">削除</span>」と入力してください
+      <input type="text" id="deleteWord" autocomplete="off"></label>
+    <p class="modal-message" id="deleteMessage" role="status"></p>
+    <div class="modal-foot">
+      <button type="button" id="deleteCancelBtn">やめる</button>
+      <button type="button" class="danger" id="deleteRunBtn" disabled>削除する</button>
+    </div>
+  </div>
+</div>
+<script src="about.js"></script>
 </body>
 </html>
