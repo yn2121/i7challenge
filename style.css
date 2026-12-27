@@ -101,7 +101,10 @@ main, .site-footer { max-width: 640px; margin: 0 auto; }
   font-size: 13px;
 }
 
-.list-count { margin: 0; padding: 6px 16px 0; min-height: 16px; line-height: 16px; box-sizing: content-box; font-size: 11.5px; color: var(--text-muted); }
+.list-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; height: 38px; padding: 0 16px; }
+.list-count { margin: 0; font-size: 11.5px; color: var(--text-muted); }
+.text-btn { height: 38px; padding: 0 8px; margin-right: -8px; background: none; color: var(--accent); font-size: 13px; font-weight: 700; white-space: nowrap; }
+.text-btn[hidden] { display: none; }
 .song-list { list-style: none; margin: 0 16px 16px; padding: 0 14px; background: var(--surface); border-radius: 12px; }
 .song-list li { border-bottom: 1px solid var(--line); }
 .song-btn {
@@ -182,6 +185,8 @@ a.logo { text-decoration: none; }
   display: flex;
   flex-direction: column;
   gap: 14px;
+  max-height: 100%;
+  overflow-y: auto;
 }
 .sheet-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 .sheet-head h2 { margin: 0; font-size: 17px; line-height: 1.35; overflow-wrap: anywhere; }
@@ -230,9 +235,36 @@ a.logo { text-decoration: none; }
 .count-input input::-webkit-outer-spin-button,
 .count-input input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 
+/* まとめて変更 */
+.pick-mark { width: 22px; height: 22px; border-radius: 6px; flex-shrink: 0; background: var(--surface2); }
+.pick-mark svg { display: block; width: 22px; height: 22px; visibility: hidden; }
+.song-btn[aria-pressed="true"] .pick-mark { background: var(--accent); }
+.song-btn[aria-pressed="true"] .pick-mark svg { visibility: visible; }
+.pick-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 8; background: var(--surface); box-shadow: 0 -4px 20px rgba(45, 28, 49, .14); }
+.pick-bar[hidden] { display: none; }
+.pick-inner { max-width: 640px; margin: 0 auto; padding: 10px 16px calc(14px + env(safe-area-inset-bottom)); }
+.pick-history { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 38px; margin-bottom: 4px; font-size: 12px; color: var(--text-muted); }
+.pick-history[hidden] { display: none; }
+.pick-main { display: flex; align-items: center; gap: 8px; }
+.pick-main p { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 14px; line-height: 1.2; }
+.pick-main strong { margin-right: 2px; font-family: "Rajdhani", sans-serif; font-size: 1.4rem; }
+.pick-main small { display: block; font-size: 10.5px; color: var(--text-muted); }
+.main-btn, .pick-end { flex-shrink: 0; height: 44px; padding: 0 14px; border-radius: 8px; font-size: 14px; }
+.main-btn { background: var(--accent); color: #fff; font-weight: 700; }
+.main-btn:disabled { background: var(--surface2); color: var(--text-muted); cursor: default; }
+.pick-end { background: var(--surface2); }
+body.is-picking main { padding-bottom: 130px; }
+.bulk-label { margin: 0 0 6px; font-size: 12px; font-weight: 700; color: var(--text-muted); }
+.bulk-rows { display: flex; flex-direction: column; gap: 6px; }
+.bulk-row { display: flex; align-items: center; gap: 6px; padding: 8px 8px 8px 12px; border-radius: 8px; }
+.bulk-row > span { width: 40px; flex-shrink: 0; font-size: 12px; font-weight: 700; }
+.bulk-choices { flex: 1 1 auto; min-width: 0; display: flex; gap: 4px; }
+.bulk-choices button { flex: 1 1 auto; min-width: 32px; height: 40px; padding: 0; border-radius: 6px; background: #ffffff; color: var(--text-muted); font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+.bulk-choices button[aria-pressed="true"] { background: var(--text-muted); color: #ffffff; }
+@media (max-width: 350px) { .bulk-choices button { font-size: 10.5px; } }
+
 body.sheet-open { overflow: hidden; }
 
 /* 上部固定エリアの中身も、一覧と同じ幅にそろえる */
-.sticky-top > .progress, .sticky-top > .filters, .sticky-top > .list-count, .sticky-top > .notice { max-width: 640px; margin-left: auto; margin-right: auto; }
-.sticky-top > .list-count { padding-bottom: 5px; }
+.sticky-top > .progress, .sticky-top > .filters, .sticky-top > .list-bar, .sticky-top > .notice { max-width: 640px; margin-left: auto; margin-right: auto; }
 .head-menu [hidden] { display: none !important; }

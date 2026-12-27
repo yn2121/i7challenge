@@ -61,7 +61,11 @@
     <label><span class="visually-hidden">ステータス</span><select id="remSelect"></select></label>
   </section>
 
-  <p class="list-count" id="listCount"></p>
+  <div class="list-bar">
+    <p class="list-count" id="listCount"></p>
+    <button type="button" class="text-btn" id="bulkStartBtn">まとめて変更</button>
+    <button type="button" class="text-btn" id="pickAllBtn" hidden></button>
+  </div>
 </div>
 
 <main>
@@ -107,6 +111,36 @@
         <button type="button" id="plusBtn" aria-label="プレイ回数を1増やす">+</button>
       </div>
     </div>
+  </section>
+</div>
+
+<div class="pick-bar" id="pickBar" hidden>
+  <div class="pick-inner">
+    <div class="pick-history" id="pickHistory" hidden>
+      <span id="pickHistoryText" role="status"></span>
+      <button type="button" class="text-btn" id="undoBtn">元に戻す</button>
+    </div>
+    <div class="pick-main">
+      <p><strong id="pickCount">0</strong>曲<small id="pickHidden"></small></p>
+      <button type="button" class="pick-end" id="pickEndBtn">終わる</button>
+      <button type="button" class="main-btn" id="bulkOpenBtn">変更へ進む</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="bulkSheet" hidden>
+  <button type="button" class="sheet-backdrop" id="bulkBackdrop" aria-label="閉じる"></button>
+  <section class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="bulkTitle">
+    <div class="sheet-head">
+      <h2 id="bulkTitle"></h2>
+      <button type="button" class="close-btn" id="bulkCloseBtn">閉じる</button>
+    </div>
+    <div>
+      <p class="bulk-label" id="bulkDiffLabel">難易度(いくつでも選べます)</p>
+      <div class="diff-tabs" id="bulkDiffs" role="group" aria-labelledby="bulkDiffLabel"></div>
+    </div>
+    <div class="bulk-rows" id="bulkRows"></div>
+    <button type="button" class="main-btn" id="bulkApplyBtn"></button>
   </section>
 </div>
 

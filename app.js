@@ -36,6 +36,8 @@
   var RETURN_MS = 10000;   // 画面に戻ったとき、前の読み込みからこれより経っていたら読み直す
   var STALE_MS = 60000;    // 保存する前に、前の読み込みからこれより経っていたら先に読み直す
   var MAX_COUNT = 9999;
+  var BULK_KEY = 'i7challenge.bulk.v1';  // まとめて変更の「元に戻す」用
+  var BULK_MAX = 3;                      // 何回前まで戻せるか
 
   // =====================================================
   // 状態
@@ -149,25 +151,35 @@
   function isPlayed(v) { return v.n > 0 || v.s || v.p || v.c > 0; }
 
   function update(id, diff, patch) {
-    var key = id + '-' + diff;
-    progress[key] = Object.assign({}, get(id, diff), patch);
+    var patches = {};
+    patches[id + '-' + diff] = patch;
+    applyPatches(patches);
+    renderAfterEdit(id);
+    renderSheet();
+  }
+
+  // patches:{"34-MASTER": {"s": 1}} のように、変える項目だけを渡す
+  function applyPatches(patches) {
+    Object.keys(patches).forEach(function (key) {
+      progress[key] = Object.assign({}, EMPTY, progress[key], patches[key]);
+    });
     if (user) {
-      addPending(key, patch);
+      addPending(patches);
       writeJSON(cacheKey(), progress);
       scheduleSave();
     } else {
       setSaveStatus(writeJSON(GUEST_KEY, progress) ? '保存済み' : '未保存');
     }
-    renderAfterEdit(id);
-    renderSheet();
   }
 
   // 未保存の変更は、保存できたと分かるまで端末に残す。
   // 別のタブの分を消さないよう、端末の控えは自分が変えた所だけ書き換える
-  function addPending(key, patch) {
-    pending[key] = Object.assign({}, pending[key], patch);
+  function addPending(patches) {
     var stored = readJSON(pendingKey(), {});
-    stored[key] = Object.assign({}, stored[key], patch);
+    Object.keys(patches).forEach(function (key) {
+      pending[key] = Object.assign({}, pending[key], patches[key]);
+      stored[key] = Object.assign({}, stored[key], patches[key]);
+    });
     writeJSON(pendingKey(), stored);
   }
   function clearPending(sent) {
@@ -253,9 +265,11 @@
         var guest = readJSON(GUEST_KEY, {});
         // 初めてログインした人は、ログイン前にこの端末で記録した分を引き継ぐ
         if (isEmptyObj(server) && !isEmptyObj(guest)) {
+          var inherit = {};
           Object.keys(guest).forEach(function (key) {
-            addPending(key, Object.assign({}, guest[key], pending[key]));
+            inherit[key] = Object.assign({}, guest[key], pending[key]);
           });
+          addPending(inherit);
         }
         var before = JSON.stringify(progress);
         progress = withPending(server);
@@ -347,6 +361,7 @@
 
   // ログインした人に切り替える。未保存の変更は人ごとに控えてあるので、ほかの人の分とは混ざらない
   function switchUser(next) {
+    endPick();
     clearTimeout(saveTimer);
     clearTimeout(retryTimer);
     user = next;
@@ -380,9 +395,11 @@
 
   // ログアウト、または期限切れ。keepPending が true なら未保存の変更は端末に残す
   function becomeGuest(message, keepPending) {
+    endPick();
     clearTimeout(saveTimer);
     clearTimeout(retryTimer);
     if (!keepPending) {
+      removeKey(bulkKey());
       removeKey(cacheKey());
       removeKey(pendingKey());
     }
@@ -489,11 +506,11 @@
 
     // 曲数は絞り込んだときだけ出す。場所は空けたままにして、一覧がずれないようにする
     var filtered = view.cat !== 'すべて' || view.rem !== 'ステータス';
-    $('listCount').textContent = filtered ? '絞り込み結果 ' + rows.length + '曲' : '';
-    $('listCount').style.visibility = filtered ? '' : 'hidden';
+    $('listCount').textContent = picking ? '変更する曲を選んでください' : filtered ? '絞り込み結果 ' + rows.length + '曲' : '';
     $('emptyText').hidden = rows.length > 0 || !songs.length;
     listHTML = rows.map(function (song) {
-      return '<li><button type="button" class="song-btn" data-id="' + song.id + '">' +
+      return '<li><button type="button" class="song-btn" data-id="' + song.id + '"' +
+        (picking ? ' aria-pressed="' + !!picked[song.id] + '">' + PICK_MARK : '>') +
         '<span class="song-main"><span class="song-title">' + esc(song.title) + '</span>' +
         '<span class="song-unit">' + esc(song.unit) + '</span></span>' +
         '<span class="song-side">' + sideHTML(song) + '</span>' +
@@ -510,6 +527,7 @@
     for (var i = 0; i < (canLoop ? COPIES : 1); i++) html += listHTML;
     $('songList').innerHTML = html;
     listIds = rows.map(function (song) { return song.id; });
+    if (picking) renderPick();
     measureLoop();
     if (changed || !rendered) {
       window.scrollTo(0, canLoop ? copyH : 0); // 1曲目が絞り込みのすぐ下に来る位置
@@ -648,6 +666,184 @@
     if (btn) btn.focus({ preventScroll: true });
   }
 
+  // =====================================================
+  // まとめて変更
+  // =====================================================
+  var PICK_MARK = '<span class="pick-mark" aria-hidden="true">' + CHECK_SVG + '</span>';
+  var BULK_ROWS = [
+    { key: 's', label: 'スコア', bg: '#f0ebfa', fg: '#583f83', on: '#805dbb', choices: ['未', 'クリア'] },
+    { key: 'c', label: 'コンボ', bg: '#e4f4f6', fg: '#2a666f', on: '#3f99a6', choices: COMBO },
+    { key: 'p', label: '回数', bg: '#fbf0e4', fg: '#7a5229', on: '#c88041', choices: ['未', 'クリア'] }
+  ];
+  var KEEP = -1; // 「そのまま」
+  var picking = false;
+  var picked = {};    // 選んだ曲 {曲のID: true}
+  var bulkDiffs = {}; // 変える難易度 {MASTER: true}
+  var bulkSet = {};   // 変える内容 {s: -1/0/1, c: -1〜3, p: -1/0/1}
+  var bulkLog = [];   // 「元に戻す」用 [{ "34-MASTER": [変更前, 変更後] }]
+
+  function bulkKey() { return BULK_KEY + '_' + (user ? user.id : 'guest'); }
+  function pickedSongs() { return songs.filter(function (song) { return picked[song.id]; }); }
+  function allPicked() { return listIds.length > 0 && listIds.every(function (id) { return picked[id]; }); }
+
+  function startPick() {
+    if (!songs.length) return;
+    picking = true;
+    picked = {};
+    bulkLog = readJSON(bulkKey(), []);
+    document.body.classList.add('is-picking');
+    $('bulkStartBtn').hidden = true;
+    $('pickAllBtn').hidden = false;
+    $('pickBar').hidden = false;
+    var last = bulkLog[bulkLog.length - 1];
+    showHistory(last ? '前回:' + Object.keys(last).length + '譜面を変更' : '');
+    render();
+  }
+  function endPick() {
+    if (!picking) return;
+    if (!$('bulkSheet').hidden) closeBulk();
+    picking = false;
+    picked = {};
+    document.body.classList.remove('is-picking');
+    $('bulkStartBtn').hidden = false;
+    $('pickAllBtn').hidden = true;
+    $('pickBar').hidden = true;
+    render();
+  }
+
+  function renderPick() {
+    var count = pickedSongs().length;
+    var hidden = count - listIds.filter(function (id) { return picked[id]; }).length;
+    $('songList').querySelectorAll('.song-btn').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', String(!!picked[btn.getAttribute('data-id')]));
+    });
+    $('pickCount').textContent = count;
+    $('pickHidden').textContent = hidden ? 'うち' + hidden + '曲は絞り込みの外' : '';
+    $('pickAllBtn').textContent = 'この' + listIds.length + '曲を全部' + (allPicked() ? '外す' : '選ぶ');
+    $('pickAllBtn').disabled = !listIds.length;
+    $('bulkOpenBtn').disabled = !count;
+  }
+  function togglePick(id) {
+    if (picked[id]) delete picked[id]; else picked[id] = true;
+    renderPick();
+  }
+  function togglePickAll() {
+    var off = allPicked();
+    listIds.forEach(function (id) { if (off) delete picked[id]; else picked[id] = true; });
+    renderPick();
+  }
+
+  function openBulk() {
+    bulkDiffs = {};
+    if (view.diff !== ALL_DIFF) bulkDiffs[view.diff] = true;
+    bulkSet = { s: KEEP, c: KEEP, p: KEEP };
+    renderBulk();
+    $('bulkSheet').hidden = false;
+    document.body.classList.add('sheet-open');
+    $('bulkCloseBtn').focus();
+  }
+  function closeBulk() {
+    $('bulkSheet').hidden = true;
+    document.body.classList.remove('sheet-open');
+  }
+
+  function renderBulk() {
+    $('bulkTitle').textContent = pickedSongs().length + '曲をまとめて変更';
+    var tabs = $('bulkDiffs');
+    if (!tabs.children.length) {
+      tabs.innerHTML = DIFFS.map(function (d) {
+        return '<button type="button" class="diff-tab" data-diff="' + d.key + '"><b>' + d.key + '</b></button>';
+      }).join('');
+      $('bulkRows').innerHTML = BULK_ROWS.map(function (row) {
+        return '<div class="bulk-row" role="group" aria-label="' + row.label + '" style="background:' + row.bg + ';color:' + row.fg + '">' +
+          '<span aria-hidden="true">' + row.label + '</span><div class="bulk-choices">' +
+          ['そのまま'].concat(row.choices).map(function (label, i) {
+            return '<button type="button" data-key="' + row.key + '" data-value="' + (i - 1) + '">' + label + '</button>';
+          }).join('') + '</div></div>';
+      }).join('');
+    }
+    DIFFS.forEach(function (d, i) {
+      var on = !!bulkDiffs[d.key];
+      tabs.children[i].setAttribute('aria-pressed', String(on));
+      tabs.children[i].style.background = on ? d.bg : d.tint;
+    });
+    BULK_ROWS.forEach(function (row, i) {
+      $('bulkRows').children[i].querySelectorAll('button').forEach(function (btn) {
+        var value = Number(btn.getAttribute('data-value'));
+        var on = bulkSet[row.key] === value;
+        btn.setAttribute('aria-pressed', String(on));
+        btn.style.background = on && value > 0 ? row.on : '';
+      });
+    });
+    var count = Object.keys(bulkPatches()).length;
+    var apply = $('bulkApplyBtn');
+    apply.disabled = !count;
+    apply.textContent = isEmptyObj(bulkDiffs) ? '難易度を選んでください'
+      : bulkSet.s === KEEP && bulkSet.c === KEEP && bulkSet.p === KEEP ? '変える内容を選んでください'
+      : count ? count + '譜面を変更する' : '変わる譜面はありません';
+  }
+
+  // 実際に変わる所だけを集める。
+  // コンボは、今より下の段階を選んでも下げない(「未」に戻すときだけ別)。
+  // 回数をクリアにしたら、プレイ回数も必要回数まで上げる。「未」に戻しても回数の数字は残す
+  function bulkPatches() {
+    var patches = {};
+    pickedSongs().forEach(function (song) {
+      DIFFS.forEach(function (d) {
+        if (!bulkDiffs[d.key]) return;
+        var v = get(song.id, d.key);
+        var patch = {};
+        if (bulkSet.s !== KEEP && bulkSet.s !== v.s) patch.s = bulkSet.s;
+        if (bulkSet.c === 0 ? v.c > 0 : bulkSet.c > v.c) patch.c = bulkSet.c;
+        if (bulkSet.p !== KEEP && bulkSet.p !== v.p) patch.p = bulkSet.p;
+        if (bulkSet.p === 1 && v.n < d.goal) patch.n = d.goal;
+        if (!isEmptyObj(patch)) patches[song.id + '-' + d.key] = patch;
+      });
+    });
+    return patches;
+  }
+
+  function applyBulk() {
+    var patches = bulkPatches();
+    var keys = Object.keys(patches);
+    if (!keys.length) return;
+    var log = {};
+    keys.forEach(function (key) {
+      var before = {};
+      Object.keys(patches[key]).forEach(function (f) { before[f] = (progress[key] || EMPTY)[f]; });
+      log[key] = [before, patches[key]];
+    });
+    applyPatches(patches);
+    bulkLog = bulkLog.concat([log]).slice(-BULK_MAX);
+    writeJSON(bulkKey(), bulkLog);
+    picked = {};
+    closeBulk();
+    showHistory(keys.length + '譜面を変更しました');
+    render();
+  }
+
+  // 変更したあとに手で直した所は、そのまま残す
+  function undoBulk() {
+    var log = bulkLog.pop();
+    if (!log) return;
+    var patches = {};
+    Object.keys(log).forEach(function (key) {
+      var now = progress[key] || EMPTY, before = log[key][0], after = log[key][1], patch = {};
+      Object.keys(after).forEach(function (f) { if (now[f] === after[f]) patch[f] = before[f]; });
+      if (!isEmptyObj(patch)) patches[key] = patch;
+    });
+    applyPatches(patches);
+    writeJSON(bulkKey(), bulkLog);
+    showHistory(Object.keys(patches).length + '譜面を元に戻しました');
+    render();
+  }
+  function showHistory(text) {
+    $('pickHistory').hidden = !text;
+    $('pickHistoryText').textContent = text;
+    $('undoBtn').hidden = !bulkLog.length;
+    $('undoBtn').textContent = text.indexOf('元に') < 0 ? '元に戻す' : 'もう1つ前も戻す';
+  }
+
   // 入力中のプレイ回数を、今開いている曲と難易度に記録する。
   // iPhoneはボタンを押しても入力が確定しないことがあるので、難易度の切り替えや閉じる前にも呼ぶ
   function commitCount() {
@@ -749,7 +945,10 @@
 
     $('songList').addEventListener('click', function (e) {
       var btn = e.target.closest('.song-btn');
-      if (btn) { lastBtn = btn; openSheet(Number(btn.getAttribute('data-id'))); }
+      if (!btn) return;
+      var id = Number(btn.getAttribute('data-id'));
+      if (picking) togglePick(id);
+      else { lastBtn = btn; openSheet(id); }
     });
     $('diffTabs').addEventListener('click', function (e) {
       var tab = e.target.closest('.diff-tab');
@@ -762,6 +961,27 @@
 
     $('sheetBackdrop').addEventListener('click', closeSheet);
     $('closeBtn').addEventListener('click', closeSheet);
+    $('bulkStartBtn').addEventListener('click', startPick);
+    $('pickAllBtn').addEventListener('click', togglePickAll);
+    $('pickEndBtn').addEventListener('click', endPick);
+    $('undoBtn').addEventListener('click', undoBulk);
+    $('bulkOpenBtn').addEventListener('click', openBulk);
+    $('bulkBackdrop').addEventListener('click', closeBulk);
+    $('bulkCloseBtn').addEventListener('click', closeBulk);
+    $('bulkApplyBtn').addEventListener('click', applyBulk);
+    $('bulkDiffs').addEventListener('click', function (e) {
+      var tab = e.target.closest('.diff-tab');
+      if (!tab) return;
+      var key = tab.getAttribute('data-diff');
+      if (bulkDiffs[key]) delete bulkDiffs[key]; else bulkDiffs[key] = true;
+      renderBulk();
+    });
+    $('bulkRows').addEventListener('click', function (e) {
+      var btn = e.target.closest('button');
+      if (!btn) return;
+      bulkSet[btn.getAttribute('data-key')] = Number(btn.getAttribute('data-value'));
+      renderBulk();
+    });
     $('loginOpenBtn').addEventListener('click', openLogin);
     $('loginBackdrop').addEventListener('click', closeLogin);
     $('loginCloseBtn').addEventListener('click', closeLogin);
@@ -781,7 +1001,9 @@
       if (e.key !== 'Escape') return;
       if (document.activeElement === $('countInput')) { $('countInput').blur(); return; }
       if (!$('loginSheet').hidden) closeLogin();
+      else if (!$('bulkSheet').hidden) closeBulk();
       else if (openId !== null) closeSheet();
+      else if (picking) endPick();
     });
 
     $('scoreBtn').addEventListener('click', function () { var v = get(openId, openTab); update(openId, openTab, { s: v.s ? 0 : 1 }); });
