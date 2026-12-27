@@ -7,12 +7,13 @@
   var GAS_URL = 'https://script.google.com/macros/s/AKfycbz8FDKHU5oPwLT6Z_AhU9nzNwwi5i3xXOdeXq0fqyL_kmnu4Xs_8Y4r1o50bWuz6u4SOQ/exec';
   var CLIENT_ID = '464379591833-6pq6rdoid80rp1ftnepc9mm5b3vrku0i.apps.googleusercontent.com';
 
+  // goal:回数のチャレンジをクリアするのに必要なプレイ回数
   var DIFFS = [
-    { key: 'EASY', bg: '#7dbb5d', tint: '#eaf6e4', mid: '#7dbb5d' },
-    { key: 'NORMAL', bg: '#5dbbaf', tint: '#e4f6f4', mid: '#5dbbaf' },
-    { key: 'HARD', bg: '#5d80bb', tint: '#e4ebf6', mid: '#5d80bb' },
-    { key: 'EXPERT', bg: '#bb5d7d', tint: '#f6e4ea', mid: '#bb5d7d' },
-    { key: 'MASTER', bg: '#945dbb', tint: '#efe4f6', mid: '#945dbb' }
+    { key: 'EASY', goal: 15, bg: '#7dbb5d', tint: '#eaf6e4', mid: '#7dbb5d' },
+    { key: 'NORMAL', goal: 30, bg: '#5dbbaf', tint: '#e4f6f4', mid: '#5dbbaf' },
+    { key: 'HARD', goal: 60, bg: '#5d80bb', tint: '#e4ebf6', mid: '#5d80bb' },
+    { key: 'EXPERT', goal: 80, bg: '#bb5d7d', tint: '#f6e4ea', mid: '#bb5d7d' },
+    { key: 'MASTER', goal: 80, bg: '#945dbb', tint: '#efe4f6', mid: '#945dbb' }
   ];
   var KINDS = ['レインボーシティ編', '1部', '2部', '3部', '4部', '5部', '6部', '特別曲', 'ソロ曲'];
   var UNITS = ['IDOLiSH7', 'TRIGGER', 'Re:vale', 'ŹOOĻ', 'MEZZO"', 'その他'];
@@ -57,6 +58,7 @@
   try { localStorage.removeItem(VIEW_KEY); } catch (e) {}
   var openId = null;
   var openTab = 'MASTER';
+  var raisedFrom = {};    // 自動で上げる前のプレイ回数(パネルを開いている間だけ)
   var countTyped = false; // プレイ回数を入力中(まだ記録していない)
 
   var $ = function (id) { return document.getElementById(id); };
@@ -628,6 +630,7 @@
 
   function openSheet(id) {
     openId = id;
+    raisedFrom = {};
     openTab = view.diff === ALL_DIFF ? 'MASTER' : view.diff;
     renderSheet();
     $('sheet').hidden = false;
@@ -656,6 +659,24 @@
     if (n > MAX_COUNT) n = MAX_COUNT;
     input.value = n;
     if (n !== get(openId, openTab).n) update(openId, openTab, { n: n });
+  }
+  // 回数を「クリア」にしたら、プレイ回数をその難易度の必要回数まで上げる(すでに多ければそのまま)。
+  // 押し間違えて「未」に戻したときは、上げる前の数字に戻す
+  function togglePlay() {
+    commitCount();
+    var key = openId + '-' + openTab;
+    var v = get(openId, openTab);
+    var goal = diffOf(openTab).goal;
+    var n = v.n;
+    if (!v.p && n < goal) {
+      raisedFrom[key] = n;
+      n = goal;
+    } else if (v.p && n === goal && key in raisedFrom) {
+      n = raisedFrom[key];
+    }
+    if (v.p) delete raisedFrom[key];
+    $('countInput').value = n;
+    update(openId, openTab, n === v.n ? { p: v.p ? 0 : 1 } : { p: v.p ? 0 : 1, n: n });
   }
   function stepCount(step) {
     commitCount();
@@ -764,7 +785,7 @@
     });
 
     $('scoreBtn').addEventListener('click', function () { var v = get(openId, openTab); update(openId, openTab, { s: v.s ? 0 : 1 }); });
-    $('playBtn').addEventListener('click', function () { var v = get(openId, openTab); update(openId, openTab, { p: v.p ? 0 : 1 }); });
+    $('playBtn').addEventListener('click', togglePlay);
     $('comboBtn').addEventListener('click', function () { var v = get(openId, openTab); update(openId, openTab, { c: (v.c + 1) % 4 }); });
     $('minusBtn').addEventListener('click', function () { stepCount(-1); });
     $('plusBtn').addEventListener('click', function () { stepCount(1); });
