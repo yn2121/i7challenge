@@ -9,11 +9,11 @@
 
   // goal:回数のチャレンジをクリアするのに必要なプレイ回数
   var DIFFS = [
-    { key: 'EASY', goal: 15, bg: '#7dbb5d', tint: '#eaf6e4', mid: '#7dbb5d' },
-    { key: 'NORMAL', goal: 30, bg: '#5dbbaf', tint: '#e4f6f4', mid: '#5dbbaf' },
-    { key: 'HARD', goal: 60, bg: '#5d80bb', tint: '#e4ebf6', mid: '#5d80bb' },
-    { key: 'EXPERT', goal: 80, bg: '#bb5d7d', tint: '#f6e4ea', mid: '#bb5d7d' },
-    { key: 'MASTER', goal: 80, bg: '#945dbb', tint: '#efe4f6', mid: '#945dbb' }
+    { key: 'EASY', goal: 15, bg: '#7dbb5d', mid: '#7dbb5d' },
+    { key: 'NORMAL', goal: 30, bg: '#5dbbaf', mid: '#5dbbaf' },
+    { key: 'HARD', goal: 60, bg: '#5d80bb', mid: '#5d80bb' },
+    { key: 'EXPERT', goal: 80, bg: '#bb5d7d', mid: '#bb5d7d' },
+    { key: 'MASTER', goal: 80, bg: '#945dbb', mid: '#945dbb' }
   ];
   var KINDS = ['レインボーシティ編', '1部', '2部', '3部', '4部', '5部', '6部', '特別曲', 'ソロ曲'];
   var UNITS = ['IDOLiSH7', 'TRIGGER', 'Re:vale', 'ŹOOĻ', 'MEZZO"', 'その他'];
@@ -245,7 +245,7 @@
         if (user.id !== who) { saveNow(); return; }
         if (err.code === 'auth') { loginExpired(); return; }
         setSaveStatus('未保存');
-        setNotice('サーバーに保存できませんでした。記録はこの端末に残っていて、つながったら自動で保存します。');
+        setNotice('サーバーに接続できません。記録はこの端末に保持され、接続の回復後に自動で保存されます。');
         retryLater();
       });
   }
@@ -291,8 +291,8 @@
         if (serverLoaded && isEmptyObj(pending)) return; // 読み直しだけの失敗。次に戻ってきたときにまた試す
         setSaveStatus('未保存');
         setNotice(serverLoaded
-          ? 'サーバーに保存できませんでした。記録はこの端末に残っていて、つながったら自動で保存します。'
-          : 'サーバーから記録を読み込めませんでした。前回の記録を表示しています。');
+          ? 'サーバーに接続できません。記録はこの端末に保持され、接続の回復後に自動で保存されます。'
+          : '記録の読み込みに失敗しました。前回の記録を表示しています。');
         retryLater();
       });
   }
@@ -323,7 +323,7 @@
     $('loginSheet').hidden = false;
     document.body.classList.add('sheet-open');
     if (!window.google || !window.google.accounts || !window.google.accounts.id) {
-      $('loginMessage').textContent = 'Googleの読み込み中です。少し待ってから開き直してください。';
+      $('loginMessage').textContent = 'Googleの読み込み中です。少し待ってから再度お試しください。';
       return;
     }
     // i7cardと同じく、ログインの案内(prompt)とGoogleのボタンの両方を出す
@@ -355,7 +355,7 @@
         switchUser(nextUser);
       })
       .catch(function () {
-        $('loginMessage').textContent = 'ログインできませんでした。時間をおいてもう一度お試しください。';
+        $('loginMessage').textContent = 'ログインに失敗しました。時間をおいて再度お試しください。';
       });
   }
 
@@ -389,8 +389,8 @@
 
   function loginExpired() {
     if (adoptStoredLogin()) return;
-    becomeGuest('ログインの期限が切れました。もう一度ログインしてください。' +
-      (isEmptyObj(pending) ? '' : '保存できていない記録は、ログインし直すと送ります。'), true);
+    becomeGuest('ログインの期限が切れました。再度ログインしてください。' +
+      (isEmptyObj(pending) ? '' : '未保存の記録は、再ログイン後に保存されます。'), true);
   }
 
   // ログアウト、または期限切れ。keepPending が true なら未保存の変更は端末に残す
@@ -421,8 +421,8 @@
 
   function logout() {
     var msg = isEmptyObj(pending)
-      ? 'ログアウトしますか?'
-      : 'まだ保存できていない記録があります。ログアウトすると、その記録は消えます。ログアウトしますか?';
+      ? 'ログアウトしますか？'
+      : '未保存の記録があります。ログアウトすると、その記録は失われます。\nログアウトしますか？';
     if (!confirm(msg) || !user) return;
     callApi({ action: 'logout', token: user.token }, true).catch(function () { /* 何もしない */ });
     if (window.google && google.accounts && google.accounts.id) google.accounts.id.disableAutoSelect();
@@ -506,7 +506,7 @@
 
     // 曲数は絞り込んだときだけ出す。場所は空けたままにして、一覧がずれないようにする
     var filtered = view.cat !== 'すべて' || view.rem !== 'ステータス';
-    $('listCount').textContent = picking ? '変更する曲を選んでください' : filtered ? '絞り込み結果 ' + rows.length + '曲' : '';
+    $('listCount').textContent = picking ? '変更する曲を選択' : filtered ? '絞り込み結果 ' + rows.length + '曲' : '';
     $('emptyText').hidden = rows.length > 0 || !songs.length;
     listHTML = rows.map(function (song) {
       return '<li><button type="button" class="song-btn" data-id="' + song.id + '"' +
@@ -621,7 +621,7 @@
       var on = d.key === openTab;
       var btn = tabs.children[i];
       btn.setAttribute('aria-pressed', String(on));
-      btn.style.background = on ? d.bg : d.tint;
+      btn.style.setProperty('--c', d.bg);
       btn.querySelector('small').textContent = isDone(v) ? '全達成' : v.n > 0 ? v.n + '回' : '—';
     });
 
@@ -671,9 +671,9 @@
   // =====================================================
   var PICK_MARK = '<span class="pick-mark" aria-hidden="true">' + CHECK_SVG + '</span>';
   var BULK_ROWS = [
-    { key: 's', label: 'スコア', bg: '#f0ebfa', fg: '#583f83', on: '#805dbb', choices: ['未', 'クリア'] },
-    { key: 'c', label: 'コンボ', bg: '#e4f4f6', fg: '#2a666f', on: '#3f99a6', choices: COMBO },
-    { key: 'p', label: '回数', bg: '#fbf0e4', fg: '#7a5229', on: '#c88041', choices: ['未', 'クリア'] }
+    { key: 's', label: 'スコア', choices: ['未', 'クリア'] },
+    { key: 'c', label: 'コンボ', choices: COMBO },
+    { key: 'p', label: '回数', choices: ['未', 'クリア'] }
   ];
   var KEEP = -1; // 「そのまま」
   var picking = false;
@@ -696,7 +696,7 @@
     $('pickAllBtn').hidden = false;
     $('pickBar').hidden = false;
     var last = bulkLog[bulkLog.length - 1];
-    showHistory(last ? '前回:' + Object.keys(last).length + '譜面を変更' : '');
+    showHistory(last ? '前回：' + Object.keys(last).length + '譜面を変更' : '');
     render();
   }
   function endPick() {
@@ -719,7 +719,7 @@
     });
     $('pickCount').textContent = count;
     $('pickHidden').textContent = hidden ? 'うち' + hidden + '曲は絞り込みの外' : '';
-    $('pickAllBtn').textContent = 'この' + listIds.length + '曲を全部' + (allPicked() ? '外す' : '選ぶ');
+    $('pickAllBtn').textContent = 'この' + listIds.length + '曲をまとめて' + (allPicked() ? '外す' : '選ぶ');
     $('pickAllBtn').disabled = !listIds.length;
     $('bulkOpenBtn').disabled = !count;
   }
@@ -748,14 +748,14 @@
   }
 
   function renderBulk() {
-    $('bulkTitle').textContent = pickedSongs().length + '曲をまとめて変更';
+    $('bulkTitle').textContent = pickedSongs().length + '曲の変更内容';
     var tabs = $('bulkDiffs');
     if (!tabs.children.length) {
       tabs.innerHTML = DIFFS.map(function (d) {
         return '<button type="button" class="diff-tab" data-diff="' + d.key + '"><b>' + d.key + '</b></button>';
       }).join('');
       $('bulkRows').innerHTML = BULK_ROWS.map(function (row) {
-        return '<div class="bulk-row" role="group" aria-label="' + row.label + '" style="background:' + row.bg + ';color:' + row.fg + '">' +
+        return '<div class="bulk-row" role="group" aria-label="' + row.label + '">' +
           '<span aria-hidden="true">' + row.label + '</span><div class="bulk-choices">' +
           ['そのまま'].concat(row.choices).map(function (label, i) {
             return '<button type="button" data-key="' + row.key + '" data-value="' + (i - 1) + '">' + label + '</button>';
@@ -765,22 +765,22 @@
     DIFFS.forEach(function (d, i) {
       var on = !!bulkDiffs[d.key];
       tabs.children[i].setAttribute('aria-pressed', String(on));
-      tabs.children[i].style.background = on ? d.bg : d.tint;
+      tabs.children[i].style.setProperty('--c', d.bg);
     });
     BULK_ROWS.forEach(function (row, i) {
       $('bulkRows').children[i].querySelectorAll('button').forEach(function (btn) {
         var value = Number(btn.getAttribute('data-value'));
         var on = bulkSet[row.key] === value;
         btn.setAttribute('aria-pressed', String(on));
-        btn.style.background = on && value > 0 ? row.on : '';
+        btn.classList.toggle('is-clear', on && value > 0);
       });
     });
     var count = Object.keys(bulkPatches()).length;
     var apply = $('bulkApplyBtn');
     apply.disabled = !count;
-    apply.textContent = isEmptyObj(bulkDiffs) ? '難易度を選んでください'
-      : bulkSet.s === KEEP && bulkSet.c === KEEP && bulkSet.p === KEEP ? '変える内容を選んでください'
-      : count ? count + '譜面を変更する' : '変わる譜面はありません';
+    apply.textContent = isEmptyObj(bulkDiffs) ? '難易度を選択してください'
+      : bulkSet.s === KEEP && bulkSet.c === KEEP && bulkSet.p === KEEP ? '変更内容を選択してください'
+      : count ? count + '譜面を変更' : '変更される譜面はありません';
   }
 
   // 実際に変わる所だけを集める。
@@ -841,7 +841,7 @@
     $('pickHistory').hidden = !text;
     $('pickHistoryText').textContent = text;
     $('undoBtn').hidden = !bulkLog.length;
-    $('undoBtn').textContent = text.indexOf('元に') < 0 ? '元に戻す' : 'もう1つ前も戻す';
+    $('undoBtn').textContent = text.indexOf('元に') < 0 ? '元に戻す' : 'さらに戻す';
   }
 
   // 入力中のプレイ回数を、今開いている曲と難易度に記録する。
@@ -918,7 +918,7 @@
       })
       .catch(function () {
         backup.then(function () {
-          if (!songs.length) $('listCount').textContent = '曲データを読み込めませんでした。時間をおいて開き直してください。';
+          if (!songs.length) $('listCount').textContent = '曲データの読み込みに失敗しました。時間をおいて再度お試しください。';
         });
       });
   }

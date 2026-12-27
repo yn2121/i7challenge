@@ -33,12 +33,12 @@
   </div>
   <div class="account">
     <p class="save-status" id="saveStatus" aria-live="polite"></p>
-    <span class="user-name" id="userName" hidden></span>
     <button type="button" class="account-btn login-btn" id="loginOpenBtn">ログイン</button>
     <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="headMenu" aria-label="メニュー">
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg>
     </button>
     <nav class="head-menu" id="headMenu">
+      <span class="user-name" id="userName" hidden></span>
       <a class="head-link" href="howto.html" target="_blank">使い方</a>
       <a class="head-link" href="about.html" target="_blank">このサイトについて</a>
       <button type="button" class="head-link" id="logoutBtn" hidden>ログアウト</button>
@@ -122,8 +122,8 @@
     </div>
     <div class="pick-main">
       <p><strong id="pickCount">0</strong>曲<small id="pickHidden"></small></p>
-      <button type="button" class="pick-end" id="pickEndBtn">終わる</button>
-      <button type="button" class="main-btn" id="bulkOpenBtn">変更へ進む</button>
+      <button type="button" class="pick-end" id="pickEndBtn">終了</button>
+      <button type="button" class="main-btn" id="bulkOpenBtn">変更内容を選択</button>
     </div>
   </div>
 </div>
@@ -136,7 +136,7 @@
       <button type="button" class="close-btn" id="bulkCloseBtn">閉じる</button>
     </div>
     <div>
-      <p class="bulk-label" id="bulkDiffLabel">難易度(いくつでも選べます)</p>
+      <p class="bulk-label" id="bulkDiffLabel">難易度（複数選択可）</p>
       <div class="diff-tabs" id="bulkDiffs" role="group" aria-labelledby="bulkDiffLabel"></div>
     </div>
     <div class="bulk-rows" id="bulkRows"></div>
@@ -151,8 +151,8 @@
       <h2 id="loginTitle">Googleでログイン</h2>
       <button type="button" class="close-btn" id="loginCloseBtn">閉じる</button>
     </div>
-    <p>ログインすると、どの端末からでも同じ記録を見られます。ログインしなくても、この端末の中だけで記録できます。</p>
-    <p class="privacy">ログインで使うのは、お名前とGoogleのユーザーIDだけです。メールアドレスはGoogleから届くデータに含まれますが、使用も保存もしません。パスワードやドライブの中身は取得できません。<a href="about.html#login" target="_blank">詳しくはこちら →</a></p>
+    <p>ログインすると、記録がどの端末からでも同期されます。ログインしない場合は、この端末にのみ記録されます。</p>
+    <p class="privacy">ログインで使用するのは、お名前とGoogleのユーザーIDのみです。メールアドレスはGoogleから届くデータに含まれますが、使用も保存もしません。パスワードやドライブの内容は取得できません。<a href="about.html#login" target="_blank">詳しくはこちら →</a></p>
     <p class="login-message" id="loginMessage" aria-live="polite"></p>
     <div class="google-btn" id="googleBtn"></div>
   </section>

@@ -65,22 +65,22 @@
   <div class="section" id="login">
     <h2 class="section-title">Googleログインについて</h2>
     <div class="section-body">
-      <p>Googleアカウントでログインすると、記録をどの端末からでも見られます。ログインしなくても、その端末の中だけで記録できます。</p>
+      <p>Googleアカウントでログインすると、記録がどの端末からでも同期されます。ログインしない場合は、使用中の端末にのみ記録されます。</p>
       <p><strong>使用する情報</strong></p>
       <ul>
-        <li>お名前(ヘッダーへの表示用)</li>
-        <li>GoogleユーザーID(記録の紐付け用)</li>
+        <li>お名前（メニューへの表示用）</li>
+        <li>GoogleユーザーID（記録の紐付け用）</li>
       </ul>
       <p><strong>使用・保存しない情報</strong></p>
       <ul>
         <li>パスワード</li>
-        <li>メールアドレス(Googleから届くログイン用データに含まれますが、使用も保存もしません)</li>
+        <li>メールアドレス（Googleから届くログイン用データに含まれますが、使用も保存もしません）</li>
         <li>連絡先・カレンダー等のGoogleサービスの情報</li>
         <li>Googleドライブ内のファイル</li>
       </ul>
       <p><strong>データの保存場所</strong></p>
       <p>ライブチャレンジの記録とプレイ回数は、運営者のGoogleスプレッドシートに保存されます。第三者への提供・公開は一切行いません。</p>
-      <p>ログイン状態も同じ場所に記録し、90〜180日ほどご利用がないと自動でログアウトします。記録は残るので、ログインし直せば続きから使えます。</p>
+      <p>ログイン状態も同じ場所に記録し、90〜180日ほどご利用がないと自動でログアウトします。記録は保持されるため、再ログインで利用可能です。</p>
       <div class="note">ログインは Google の認証システムを利用しており、パスワード等の機密情報がこのサイトに渡ることはありません。</div>
     </div>
   </div>
@@ -88,8 +88,8 @@
   <div class="section" id="delete">
     <h2 class="section-title">データの削除</h2>
     <div class="section-body">
-      <p>ライブチャレンジの記録とプレイ回数を削除できます。バックアップに残っている分も一緒に消えます。</p>
-      <p id="deleteGuest">削除するには、<a href="index.html">曲一覧</a>でログインしてから、このページを開いてください。</p>
+      <p>ライブチャレンジの記録とプレイ回数を削除できます。バックアップ内の記録も削除されます。</p>
+      <p id="deleteGuest">削除するには、<a href="index.html">曲一覧</a>でログイン後、このページを開いてください。</p>
       <button type="button" class="delete-btn" id="deleteOpenBtn" hidden>データを削除</button>
       <p id="deleteDone" role="status" hidden>データを削除しました。</p>
     </div>
@@ -107,13 +107,13 @@
   </div>
 </main>
 
-<footer class="page-footer">i7challenge tracker(非公式) / © 2026 sy_yss2</footer>
+<footer class="page-footer">i7challenge tracker（非公式） / © 2026 sy_yss2</footer>
 
 <div class="modal" id="deleteModal" hidden>
   <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="deleteTitle">
     <h2 id="deleteTitle">データを削除しますか？</h2>
     <p><span id="deleteCount"></span>記録を削除し、ログアウトします。</p>
-    <p id="deleteGuestToo" hidden>この端末にあるゲストモードの記録も消えます。</p>
+    <p id="deleteGuestToo" hidden>この端末のゲストモードの記録も削除されます。</p>
     <p>削除したデータは元に戻せません。</p>
     <!-- 「削除」が訳されると入力する言葉が分からなくなるので、翻訳させない -->
     <label>確認のため「<span translate="no">削除</span>」と入力してください
