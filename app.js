@@ -632,8 +632,8 @@
     score.setAttribute('aria-label', 'スコア ' + score.textContent);
 
     var combo = $('comboBtn');
-    // コンボはクリア以上なら常に「クリア」。フルコン・パフェコンは下に小さく添える
-    combo.innerHTML = v.c ? 'クリア' + (v.c >= 2 ? '<small>★ ' + COMBO[v.c] + '</small>' : '') : '未';
+    // コンボはクリア以上なら常に「クリア」。フルコンはF、パフェコンはFとPのマークを下に添える
+    combo.innerHTML = v.c ? 'クリア' + (v.c >= 2 ? '<small><i>F</i>' + (v.c === 3 ? '<i>P</i>' : '') + '</small>' : '') : '未';
     combo.className = v.c ? 'c' + v.c : '';
     combo.setAttribute('aria-label', 'コンボ ' + COMBO[v.c]);
 

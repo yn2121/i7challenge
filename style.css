@@ -335,7 +335,8 @@ body.sheet-open { overflow: hidden; }
 .col { padding: 0; background: none; }
 .col > span { color: var(--text-muted) !important; font-weight: 400; }
 .col button { background: var(--surface2); border-radius: 8px; }
-.col-combo button small { font-weight: 400; }
+.col-combo button small { display: flex; justify-content: center; gap: 4px; margin-top: 4px; }
+.col-combo button small i { width: 18px; border-radius: 4px; background: #ffffff; color: var(--accent); font: 700 var(--fs-sub)/18px "Rajdhani", sans-serif; }
 .cols button.is-on, .cols button.c1, .cols button.c2, .cols button.c3 { background: var(--accent); color: #ffffff; }
 .count-row { padding: 0; background: none; }
 .count-row > span { color: var(--text-muted); }
