@@ -28,7 +28,7 @@
   var CACHE_KEY = 'i7challenge.cache.v1';      // ログイン中の記録の控え(後ろに _ユーザーID が付く)
   var PENDING_KEY = 'i7challenge.pending.v1';  // まだサーバーに保存できていない変更(同じく _ユーザーID 付き)
   var SONGS_KEY = 'i7challenge.songs.v1';      // 曲データの控え
-  var VIEW_KEY = 'i7challenge.view.v1';
+  var VIEW_KEY = 'i7challenge.view.v2'; // 前回の絞り込み(v1は昔の形なので読まない)
   var EMPTY = { s: 0, p: 0, c: 0, n: 0 };
   var SAVE_DELAY = 1200;
   var RETRY_MS = 30000;
@@ -55,9 +55,8 @@
   var lastSyncAt = 0;
   var saveTimer = null;
   var retryTimer = null;
-  // 開くたびに「すべて・全難易度・ステータス(全部)」から始める
+  // 絞り込み。端末に覚えておき、次に開いたときも同じ条件から始める(初めては「すべて・全難易度・ステータス」)
   var view = { cat: 'すべて', diff: ALL_DIFF, rem: 'ステータス' };
-  try { localStorage.removeItem(VIEW_KEY); } catch (e) {}
   var openId = null;
   var openTab = 'MASTER';
   var raisedFrom = {};    // 自動で上げる前のプレイ回数(パネルを開いている間だけ)
@@ -457,6 +456,11 @@
   var lastBtn = null;
   var listIds = [], listHTML = '', listKey = '', canLoop = false, copyH = 0, rendered = false, listDirty = false;
 
+  function setView(name, value) {
+    view[name] = value;
+    writeJSON(VIEW_KEY, view);
+    render();
+  }
   function shownDiffs() {
     return view.diff === ALL_DIFF ? DIFFS.map(function (d) { return d.key; }) : [view.diff];
   }
@@ -927,9 +931,9 @@
   // 操作
   // =====================================================
   function bind() {
-    $('catSelect').addEventListener('change', function (e) { view.cat = e.target.value; render(); });
-    $('diffSelect').addEventListener('change', function (e) { view.diff = e.target.value; render(); });
-    $('remSelect').addEventListener('change', function (e) { view.rem = e.target.value; render(); });
+    $('catSelect').addEventListener('change', function (e) { setView('cat', e.target.value); });
+    $('diffSelect').addEventListener('change', function (e) { setView('diff', e.target.value); });
+    $('remSelect').addEventListener('change', function (e) { setView('rem', e.target.value); });
 
     window.addEventListener('scroll', keepInLoop, { passive: true });
     // フォントが届くと行の高さが少し変わるので、測り直して1曲目の位置に合わせ直す
@@ -1038,8 +1042,9 @@
   function init() {
     var cats = ['すべて'].concat(KINDS, UNITS);
     var diffOpts = [ALL_DIFF].concat(DIFFS.map(function (d) { return d.key; }));
+    view = Object.assign(view, readJSON(VIEW_KEY, null));
     if (cats.indexOf(view.cat) < 0) view.cat = 'すべて';
-    if (diffOpts.indexOf(view.diff) < 0) view.diff = 'MASTER';
+    if (diffOpts.indexOf(view.diff) < 0) view.diff = ALL_DIFF;
     if (REMS.indexOf(view.rem) < 0) view.rem = 'ステータス';
     fillSelect($('catSelect'), cats, view.cat);
     fillSelect($('diffSelect'), diffOpts, view.diff);
