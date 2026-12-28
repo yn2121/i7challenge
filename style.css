@@ -24,6 +24,8 @@ body {
 }
 button, select { font-family: inherit; color: inherit; }
 button { border: 0; cursor: pointer; }
+/* 続けて押したときに、ダブルタップで拡大されるのを防ぐ(2本指の拡大はできるまま) */
+button, a, select, .sheet-panel, .pick-bar, .modal-box { touch-action: manipulation; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 main, .site-footer { max-width: 640px; margin: 0 auto; }
